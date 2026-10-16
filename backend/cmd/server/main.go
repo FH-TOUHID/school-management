@@ -54,6 +54,7 @@ func main() {
 	mux.HandleFunc("POST /api/auth/change-password", httpAuth.ChangePassword)
 	mux.HandleFunc("GET /api/admin/users", httpAuth.RequireRoles("admin")(httpAuth.ListAccounts))
 	mux.HandleFunc("POST /api/admin/users", httpAuth.RequireRoles("admin")(httpAuth.CreateAccount))
+	mux.HandleFunc("POST /api/admin/users/reset-password", httpAuth.RequireRoles("admin")(httpAuth.ResetAccountPassword))
 	mux.HandleFunc("DELETE /api/admin/users/{id}", httpAuth.RequireRoles("admin")(schoolHTTP.DeleteLoginAccount))
 	mux.HandleFunc("GET /api/admin/ping", httpAuth.RequireRoles("admin")(func(w http.ResponseWriter, r *http.Request) { respond(w, 200, map[string]string{"role": "admin"}) }))
 	mux.HandleFunc("GET /api/teacher/ping", httpAuth.RequireRoles("teacher")(func(w http.ResponseWriter, r *http.Request) { respond(w, 200, map[string]string{"role": "teacher"}) }))

@@ -7,6 +7,7 @@ import {
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { getHomeRoute } from '../auth/routes';
 import { useAuth } from '../context/useAuth';
+import ForgotPasswordHelp from '../components/shared/ForgotPasswordHelp';
 
 function Brand({ dark = false }) {
   return (
@@ -119,6 +120,7 @@ export default function LoginPage() {
               {passwordInvalid && <p id="password-error" className="mt-2 text-xs text-red-600">Password is required.</p>}
             </div>
             {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium leading-5 text-red-700">{error}</div>}
+            <ForgotPasswordHelp/>
             <button type="submit" disabled={busy} className="disabled:opacity-60 group flex h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-[#18181B] text-sm font-bold text-white shadow-[0_10px_30px_rgba(24,24,27,0.12)] transition hover:bg-[#303036] active:scale-[0.99]">{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} className="transition-transform group-hover:translate-x-1"/></button>
           </form>
 

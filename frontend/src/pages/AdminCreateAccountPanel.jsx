@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { authApi } from '../services/authApi';
+import ResetPasswordPanel from '../components/shared/ResetPasswordPanel';
 import { useSchool } from '../context/useSchool';
 import ProfilePicker from '../components/shared/ProfilePicker';
 import { filterAccounts, setProfileLink, createLinkedAccount } from '../utils/profileLinking.mjs';
@@ -91,5 +92,6 @@ export default function AdminCreateAccountPanel() {
         {account&&<div className="border-t border-zinc-200 pt-4 grid gap-2"><p className="text-xs text-zinc-500">{links[account.id]?'Unlink and save first to enable account deletion.':'Delete only this login account. Student or teacher records will not be removed.'}</p><button type="button" disabled={busy||linkBusy||Boolean(links[account.id])} onClick={deleteSelectedAccount} className="rounded-xl border border-rose-200 text-rose-700 p-3 font-bold hover:bg-rose-50 disabled:opacity-50">Delete login account</button></div>}
       </form>
     </div>
+    <ResetPasswordPanel key={account?.id || 'none'} account={account} disabled={busy || linkBusy}/>
   </section>;
 }
