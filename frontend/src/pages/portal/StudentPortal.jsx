@@ -23,7 +23,7 @@ export default function StudentPortal({view='dashboard'}){
   const announcements=useMemo(()=>visibleNotices(notices,'student'),[notices]);
   const present=mine.filter(a=>a.status==='present').length;
   const attendanceRate=mine.length?Math.round(present/mine.length*100):null;
-  if(!student)return <div className={card}><EmptyState title="Student record not linked" description="The demo login is not linked to a student profile. Reset the student demo data or contact Admin."/></div>;
+  if(!student)return <div className={card}><EmptyState title="Student record not linked" description="Your school login is active. Your academic profile will be linked by the admin in the next integration checkpoint."/></div>;
   return <div className="animate-enter space-y-6 sm:space-y-7">
     <PageHeading eyebrow="STUDENT PORTAL" title={({dashboard:'My dashboard',profile:'My profile',attendance:'My attendance',routine:'My class routine',results:'My results',notices:'Notice board'})[view]} subtitle="Your own school journey, all together in one simple workspace."/>
     {view==='dashboard'&&<>

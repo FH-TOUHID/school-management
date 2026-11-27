@@ -1,10 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { getHomeRoute } from './auth/demoAuth';
+import { getHomeRoute } from './auth/routes';
 import RequireRole from './components/RequireRole';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import DashboardLayout from './layouts/DashboardLayout';
 import AdminDashboard from './pages/AdminDashboard';
 import LoginPage from './pages/LoginPage';
+import RealChangePasswordPage from './pages/RealChangePasswordPage';
+import AdminCreateAccountPanel from './pages/AdminCreateAccountPanel';
 import ModulePreview from './pages/ModulePreview';
 import PortalLayout from './layouts/PortalLayout';
 import TeacherPortal from './pages/portal/TeacherPortal';
@@ -24,17 +26,22 @@ import { OperationsProvider } from './context/OperationsContext';
 const modules = ['settings','help'];
 
 function HomeRedirect() {
-  const { user } = useAuth();
-  return <Navigate to={user ? getHomeRoute(user.role) : '/login'} replace />;
+  const { user, loading } = useAuth();
+  if (loading) return <main id="main-content" role="status" className="min-h-screen grid place-items-center">Checking your session…</main>;
+  return <Navigate to={user ? (user.mustChangePassword ? "/change-password" : getHomeRoute(user.role)) : '/login'} replace />;
 }
 
 function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage/>}/>
+      <Route element={<RequireRole allowPasswordChange/>}>
+        <Route path="/change-password" element={<RealChangePasswordPage/>}/>
+      </Route>
       <Route element={<RequireRole role="admin"/>}>
         <Route element={<DashboardLayout/>}>
           <Route path="/admin/dashboard" element={<AdminDashboard/>}/>
+          <Route path="/admin/accounts" element={<AdminCreateAccountPanel/>}/>
           <Route path="/admin/students" element={<StudentsPage/>}/>
           <Route path="/admin/teachers" element={<TeachersPage/>}/>
           <Route path="/admin/academics" element={<AcademicsPage/>}/>

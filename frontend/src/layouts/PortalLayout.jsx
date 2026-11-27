@@ -29,6 +29,8 @@ export default function PortalLayout() {
   const location=useLocation();
   const navigate=useNavigate();
   const [open,setOpen]=useState(false);
+  const [logoutBusy,setLogoutBusy]=useState(false);
+  const [logoutError,setLogoutError]=useState('');
   const [notificationOpen,setNotificationOpen]=useState(false);
   const notificationRef=useRef(null);
   const menuTriggerRef=useRef(null);
@@ -54,7 +56,7 @@ export default function PortalLayout() {
     else if(wasOpenRef.current) menuTriggerRef.current?.focus({preventScroll:true});
     wasOpenRef.current=open;
   },[open]);
-  const logout=()=>{signOut();navigate('/login',{replace:true});};
+  const logout=async()=>{setLogoutBusy(true);setLogoutError('');try{await signOut();navigate('/login',{replace:true});}catch(err){setLogoutError(err.message);}finally{setLogoutBusy(false);}};
   return <div className="min-h-screen bg-[#F4F4F5] text-[#18181B]">
     {open&&<button aria-label="Close mobile navigation" onClick={()=>setOpen(false)} className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px] lg:hidden"/>}
     <aside id="portal-sidebar" aria-label={`${role} navigation`} className={`fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col bg-[#18181B] text-white transition-transform duration-300 lg:translate-x-0 ${open?'translate-x-0 visible':'-translate-x-full invisible lg:visible'}`}>
@@ -70,14 +72,16 @@ export default function PortalLayout() {
         {menus[role].map(({key,title,icon:Icon})=><NavLink key={key} to={`/${role}/${key}`} onClick={()=>setOpen(false)} className={({isActive})=>`group flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-colors ${isActive?'bg-[#A3E635] text-[#18181B]':'text-zinc-400 hover:bg-white/10 hover:text-white'}`}><Icon size={18}/><span className="flex-1">{title}</span><ChevronRight size={14} className="opacity-40"/></NavLink>)}
       </nav>
       <div className="m-4 rounded-2xl border border-white/10 bg-[#242428] p-4">
-        <div className="flex items-center gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#A3E635] text-xs font-extrabold text-[#18181B]">{user?.initials}</span><div className="min-w-0"><p className="truncate text-xs font-bold">{user?.name}</p><p className="mt-1 text-[10px] capitalize text-zinc-400">{role} · Demo account</p></div></div>
-        <button onClick={logout} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-3 py-2.5 text-xs font-bold text-zinc-200 hover:bg-white/10"><LogOut size={15}/> Sign out</button>
+        <div className="flex items-center gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#A3E635] text-xs font-extrabold text-[#18181B]">{user?.initials}</span><div className="min-w-0"><p className="truncate text-xs font-bold">{user?.name}</p><p className="mt-1 text-[10px] capitalize text-zinc-400">{role} · School account</p></div></div>
+        <NavLink to="/change-password" className="mt-3 block text-center text-xs font-semibold text-zinc-300 hover:text-white">Change password</NavLink>
+        <button disabled={logoutBusy} onClick={logout} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-3 py-2.5 text-xs font-bold text-zinc-200 hover:bg-white/10"><LogOut size={15}/> {logoutBusy?'Signing out…':'Sign out'}</button>
+        {logoutError&&<p role="alert" className="mt-2 text-xs text-red-300">{logoutError}</p>}
       </div>
     </aside>
     <div className="min-h-screen lg:pl-[272px]">
       <header className="sticky top-0 z-30 flex h-[78px] items-center justify-between gap-3 border-b border-[#E4E4E7] bg-[#F4F4F5]/95 px-4 backdrop-blur-xl sm:px-7 xl:px-10">
         <div className="flex min-w-0 items-center gap-3"><button ref={menuTriggerRef} onClick={()=>setOpen(true)} aria-label="Open navigation menu" aria-controls="portal-sidebar" aria-expanded={open} className="rounded-xl p-2.5 hover:bg-white lg:hidden"><Menu size={23}/></button><div className="min-w-0"><p className="truncate text-[11px] font-medium text-zinc-500">{role==='teacher'?'Teaching':'Learning'} workspace / <span className="font-bold text-zinc-800">{current?.title||'Dashboard'}</span></p><p className="mt-1 hidden text-xs text-zinc-400 sm:block">Academic session 2026</p></div></div>
-        <div className="flex items-center gap-2.5 sm:gap-4"><span className="hidden rounded-full border border-[#E4E4E7] bg-white px-3 py-2 text-[11px] font-bold text-zinc-500 md:block">● Demo environment</span><div ref={notificationRef} className="relative"><button onClick={()=>setNotificationOpen(x=>!x)} aria-label="Notifications" aria-expanded={notificationOpen} className="flex size-10 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white hover:bg-[#F7FEE7]"><Bell size={18}/></button>{notificationOpen&&<div className="absolute right-0 top-12 z-50 w-[min(290px,calc(100vw-28px))] rounded-2xl border border-zinc-200 bg-white p-4 shadow-xl"><p className="text-xs font-extrabold">Notifications</p><p className="mt-2 text-xs leading-5 text-zinc-500">Demo preview — live notifications will be added with Go backend.</p><button className="mt-3 text-xs font-bold text-lime-700" onClick={()=>setNotificationOpen(false)}>Close</button></div>}</div><NavLink to={`/${role}/profile`} aria-label="Open my profile" className="flex size-10 items-center justify-center rounded-xl bg-[#18181B] text-xs font-extrabold text-[#A3E635]">{user?.initials}</NavLink></div>
+        <div className="flex items-center gap-2.5 sm:gap-4"><span className="hidden rounded-full border border-[#E4E4E7] bg-white px-3 py-2 text-[11px] font-bold text-zinc-500 md:block">● Academic demo data</span><div ref={notificationRef} className="relative"><button onClick={()=>setNotificationOpen(x=>!x)} aria-label="Notifications" aria-expanded={notificationOpen} className="flex size-10 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white hover:bg-[#F7FEE7]"><Bell size={18}/></button>{notificationOpen&&<div className="absolute right-0 top-12 z-50 w-[min(290px,calc(100vw-28px))] rounded-2xl border border-zinc-200 bg-white p-4 shadow-xl"><p className="text-xs font-extrabold">Notifications</p><p className="mt-2 text-xs leading-5 text-zinc-500">Demo preview — live notifications will be added with Go backend.</p><button className="mt-3 text-xs font-bold text-lime-700" onClick={()=>setNotificationOpen(false)}>Close</button></div>}</div><NavLink to={`/${role}/profile`} aria-label="Open my profile" className="flex size-10 items-center justify-center rounded-xl bg-[#18181B] text-xs font-extrabold text-[#A3E635]">{user?.initials}</NavLink></div>
       </header>
       <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1660px] px-4 pb-12 pt-7 sm:px-7 sm:pt-9 xl:px-10"><Outlet/></main>
     </div>
