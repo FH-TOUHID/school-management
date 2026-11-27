@@ -12,9 +12,7 @@ import PortalLayout from './layouts/PortalLayout';
 import TeacherPortal from './pages/portal/TeacherPortal';
 import StudentPortal from './pages/portal/StudentPortal';
 import StudentsPage from './pages/StudentsPage';
-import { StudentsProvider } from './context/StudentsContext';
-import { AcademicsProvider } from './context/AcademicsContext';
-import { TeachersProvider } from './context/TeachersContext';
+import { SchoolProvider } from './context/SchoolContext';
 import TeachersPage from './pages/TeachersPage';
 import AcademicsPage from './pages/AcademicsPage';
 import AttendancePage from './pages/AttendancePage';
@@ -77,5 +75,5 @@ export default function App() {
     className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-[#A3E635] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-[#18181B] focus:shadow-xl"
   >
     Skip to main content
-  </a><AuthProvider><StudentsProvider><AcademicsProvider><TeachersProvider><OperationsProvider><AppRoutes/></OperationsProvider></TeachersProvider></AcademicsProvider></StudentsProvider></AuthProvider></BrowserRouter>;
+  </a><AuthProvider><SchoolProvider><OperationsProvider><AppRoutes/></OperationsProvider></SchoolProvider></AuthProvider></BrowserRouter>;
 }

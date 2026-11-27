@@ -1,0 +1,700 @@
+{
+  "revision": 0,
+  "academics": {
+    "activeYear": "2026",
+    "years": [
+      "2025",
+      "2026"
+    ],
+    "classes": [
+      {
+        "id": "CLS-01",
+        "name": "1",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "CLS-02",
+        "name": "2",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "CLS-03",
+        "name": "3",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "CLS-04",
+        "name": "4",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "CLS-05",
+        "name": "5",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "CLS-06",
+        "name": "6",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "CLS-07",
+        "name": "7",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "CLS-08",
+        "name": "8",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "CLS-09",
+        "name": "9",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "CLS-10",
+        "name": "10",
+        "sections": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "subjects": [
+      {
+        "id": "SUB-01",
+        "code": "BAN",
+        "name": "Bangla",
+        "category": "Core"
+      },
+      {
+        "id": "SUB-02",
+        "code": "ENG",
+        "name": "English",
+        "category": "Core"
+      },
+      {
+        "id": "SUB-03",
+        "code": "MAT",
+        "name": "Mathematics",
+        "category": "Core"
+      },
+      {
+        "id": "SUB-04",
+        "code": "SCI",
+        "name": "General Science",
+        "category": "Core"
+      },
+      {
+        "id": "SUB-05",
+        "code": "BGS",
+        "name": "Bangladesh & Global Studies",
+        "category": "Core"
+      },
+      {
+        "id": "SUB-06",
+        "code": "ICT",
+        "name": "Information & Communication Technology",
+        "category": "Core"
+      },
+      {
+        "id": "SUB-07",
+        "code": "REL",
+        "name": "Religion & Moral Education",
+        "category": "Core"
+      },
+      {
+        "id": "SUB-08",
+        "code": "PHY",
+        "name": "Physics",
+        "category": "Science"
+      },
+      {
+        "id": "SUB-09",
+        "code": "CHE",
+        "name": "Chemistry",
+        "category": "Science"
+      },
+      {
+        "id": "SUB-10",
+        "code": "BIO",
+        "name": "Biology",
+        "category": "Science"
+      }
+    ],
+    "classSubjects": {
+      "1": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "2": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "3": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "4": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "5": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "6": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "7": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "8": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-04",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07"
+      ],
+      "9": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07",
+        "SUB-08",
+        "SUB-09",
+        "SUB-10"
+      ],
+      "10": [
+        "SUB-01",
+        "SUB-02",
+        "SUB-03",
+        "SUB-05",
+        "SUB-06",
+        "SUB-07",
+        "SUB-08",
+        "SUB-09",
+        "SUB-10"
+      ]
+    }
+  },
+  "students": [
+    {
+      "id": "STU-1048",
+      "name": "Nusrat Jahan",
+      "className": "10",
+      "section": "A",
+      "roll": "4",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2009-03-12",
+      "admissionDate": "2026-01-04",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1049",
+      "name": "Arif Hossain",
+      "className": "9",
+      "section": "B",
+      "roll": "17",
+      "status": "Active",
+      "gender": "Male",
+      "dateOfBirth": "2010-08-21",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1050",
+      "name": "Mehjabin Akter",
+      "className": "8",
+      "section": "A",
+      "roll": "9",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2011-11-03",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1051",
+      "name": "Siam Rahman",
+      "className": "7",
+      "section": "C",
+      "roll": "21",
+      "status": "Active",
+      "gender": "Male",
+      "dateOfBirth": "2012-02-09",
+      "admissionDate": "2026-01-07",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1052",
+      "name": "Farhana Islam",
+      "className": "6",
+      "section": "A",
+      "roll": "12",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2013-05-15",
+      "admissionDate": "2026-01-08",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1053",
+      "name": "Tanvir Hasan",
+      "className": "10",
+      "section": "B",
+      "roll": "13",
+      "status": "Active",
+      "gender": "Male",
+      "dateOfBirth": "2009-07-02",
+      "admissionDate": "2026-01-09",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1054",
+      "name": "Jannatul Ferdous",
+      "className": "9",
+      "section": "A",
+      "roll": "7",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2010-09-18",
+      "admissionDate": "2026-01-10",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1055",
+      "name": "Rafi Ahmed",
+      "className": "8",
+      "section": "C",
+      "roll": "11",
+      "status": "Inactive",
+      "gender": "Male",
+      "dateOfBirth": "2011-06-25",
+      "admissionDate": "2026-01-11",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1056",
+      "name": "Sumaiya Khan",
+      "className": "7",
+      "section": "B",
+      "roll": "2",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2012-12-06",
+      "admissionDate": "2026-01-11",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1057",
+      "name": "Mahin Chowdhury",
+      "className": "6",
+      "section": "B",
+      "roll": "5",
+      "status": "Active",
+      "gender": "Male",
+      "dateOfBirth": "2013-01-17",
+      "admissionDate": "2026-01-12",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1058",
+      "name": "Tania Sultana",
+      "className": "10",
+      "section": "C",
+      "roll": "8",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2009-10-10",
+      "admissionDate": "2026-01-13",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1059",
+      "name": "Fahim Islam",
+      "className": "9",
+      "section": "C",
+      "roll": "14",
+      "status": "Active",
+      "gender": "Male",
+      "dateOfBirth": "2010-02-24",
+      "admissionDate": "2026-01-14",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1060",
+      "name": "Mim Akter",
+      "className": "8",
+      "section": "B",
+      "roll": "6",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2011-04-01",
+      "admissionDate": "2026-01-14",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1061",
+      "name": "Shakib Ahmed",
+      "className": "7",
+      "section": "A",
+      "roll": "19",
+      "status": "Inactive",
+      "gender": "Male",
+      "dateOfBirth": "2012-09-05",
+      "admissionDate": "2026-01-15",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1062",
+      "name": "Nabil Rahman",
+      "className": "6",
+      "section": "C",
+      "roll": "15",
+      "status": "Active",
+      "gender": "Male",
+      "dateOfBirth": "2013-08-20",
+      "admissionDate": "2026-01-15",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    },
+    {
+      "id": "STU-1063",
+      "name": "Tasnim Jahan",
+      "className": "10",
+      "section": "A",
+      "roll": "22",
+      "status": "Active",
+      "gender": "Female",
+      "dateOfBirth": "2009-01-09",
+      "admissionDate": "2026-01-16",
+      "email": "",
+      "phone": "",
+      "academicYear": "2026"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "TCH-201",
+      "name": "Samira Rahman",
+      "designation": "Senior Teacher",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "qualification": "B.Ed",
+      "joiningDate": "2021-01-10",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "10",
+          "section": "A",
+          "subjectId": "SUB-01"
+        }
+      ]
+    },
+    {
+      "id": "TCH-202",
+      "name": "Mahmud Hasan",
+      "designation": "Assistant Teacher",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "qualification": "M.Ed",
+      "joiningDate": "2022-03-15",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "9",
+          "section": "B",
+          "subjectId": "SUB-03"
+        }
+      ]
+    },
+    {
+      "id": "TCH-203",
+      "name": "Tasnim Akter",
+      "designation": "Senior Teacher",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "qualification": "B.Ed",
+      "joiningDate": "2019-06-01",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "A",
+          "subjectId": "SUB-02"
+        }
+      ]
+    },
+    {
+      "id": "TCH-204",
+      "name": "Rafiqul Islam",
+      "designation": "Assistant Teacher",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "qualification": "M.Ed",
+      "joiningDate": "2023-01-02",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "10",
+          "section": "B",
+          "subjectId": "SUB-08"
+        }
+      ]
+    },
+    {
+      "id": "TCH-205",
+      "name": "Nadia Sultana",
+      "designation": "Assistant Teacher",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "qualification": "B.Ed",
+      "joiningDate": "2020-02-20",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "7",
+          "section": "C",
+          "subjectId": "SUB-04"
+        }
+      ]
+    },
+    {
+      "id": "TCH-206",
+      "name": "Faisal Ahmed",
+      "designation": "Senior Teacher",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "qualification": "M.Ed",
+      "joiningDate": "2018-10-12",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "6",
+          "section": "A",
+          "subjectId": "SUB-03"
+        }
+      ]
+    },
+    {
+      "id": "TCH-207",
+      "name": "Sadia Karim",
+      "designation": "Assistant Teacher",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "qualification": "B.Ed",
+      "joiningDate": "2022-08-05",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "9",
+          "section": "A",
+          "subjectId": "SUB-06"
+        }
+      ]
+    },
+    {
+      "id": "TCH-208",
+      "name": "Javed Hossain",
+      "designation": "Assistant Teacher",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "qualification": "M.Ed",
+      "joiningDate": "2024-04-07",
+      "status": "On leave",
+      "assignments": [
+        {
+          "className": "10",
+          "section": "C",
+          "subjectId": "SUB-09"
+        }
+      ]
+    },
+    {
+      "id": "TCH-209",
+      "name": "Marium Jahan",
+      "designation": "Senior Teacher",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "qualification": "B.Ed",
+      "joiningDate": "2019-11-22",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "7",
+          "section": "B",
+          "subjectId": "SUB-02"
+        }
+      ]
+    },
+    {
+      "id": "TCH-210",
+      "name": "Imran Kabir",
+      "designation": "Assistant Teacher",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "qualification": "M.Ed",
+      "joiningDate": "2021-07-18",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "C",
+          "subjectId": "SUB-05"
+        }
+      ]
+    },
+    {
+      "id": "TCH-211",
+      "name": "Rukaiya Islam",
+      "designation": "Assistant Teacher",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "qualification": "B.Ed",
+      "joiningDate": "2023-09-11",
+      "status": "Active",
+      "assignments": [
+        {
+          "className": "9",
+          "section": "C",
+          "subjectId": "SUB-10"
+        }
+      ]
+    },
+    {
+      "id": "TCH-212",
+      "name": "Sakib Chowdhury",
+      "designation": "Assistant Teacher",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "qualification": "M.Ed",
+      "joiningDate": "2025-02-15",
+      "status": "Inactive",
+      "assignments": [
+        {
+          "className": "6",
+          "section": "B",
+          "subjectId": "SUB-07"
+        }
+      ]
+    }
+  ],
+  "links": {}
+}

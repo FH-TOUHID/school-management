@@ -1,67 +1,14 @@
-import { createContext, useContext, useMemo, useState } from 'react';
-import { seedAcademics } from '../data/seedAcademics';
-
-const KEY = 'edusphere_academics_ui_checkpoint4';
-const AcademicsContext = createContext(null);
-const initialValue = () => {
-  try {
-    const raw = sessionStorage.getItem(KEY);
-    if (raw) {
-      const value = JSON.parse(raw);
-      if (Array.isArray(value.classes) && Array.isArray(value.subjects) && value.classSubjects) return value;
-    }
-  } catch { /* demo can run in memory */ }
-  return structuredClone(seedAcademics);
-};
-function persist(value) { try { sessionStorage.setItem(KEY, JSON.stringify(value)); } catch { /* optional session persistence */ } }
-function updateState(setData, update) {
-  setData(current => { const next = update(current); persist(next); return next; });
-}
-
-export function AcademicsProvider({children}) {
-  const [academics,setAcademics] = useState(initialValue);
-  const methods = useMemo(()=>({
-    academics,
-    addClass(name) {
-      updateState(setAcademics, a => ({...a,
-        classes:[...a.classes,{id:`CLS-${Date.now()}`, name, sections:['A']}].sort((x,y)=>Number(x.name)-Number(y.name) || x.name.localeCompare(y.name)),
-        classSubjects:{...a.classSubjects,[name]:[]},
-      }));
-    },
-    removeClass(name) {
-      updateState(setAcademics, a => {
-        const nextMap = {...a.classSubjects}; delete nextMap[name];
-        return {...a,classes:a.classes.filter(c=>c.name!==name), classSubjects:nextMap};
-      });
-    },
-    addSection(className,section) {
-      updateState(setAcademics, a=>({...a,classes:a.classes.map(c=>c.name===className?{...c,sections:[...c.sections,section].sort()}:c)}));
-    },
-    removeSection(className,section) {
-      updateState(setAcademics,a=>({...a,classes:a.classes.map(c=>c.name===className?{...c,sections:c.sections.filter(s=>s!==section)}:c)}));
-    },
-    addSubject(data) {
-      updateState(setAcademics,a=>({...a, subjects:[...a.subjects,{...data,id:`SUB-${Date.now()}`}]}));
-    },
-    editSubject(id,data) {
-      updateState(setAcademics,a=>({...a,subjects:a.subjects.map(s=>s.id===id?{...s,...data}:s)}));
-    },
-    removeSubject(id) {
-      updateState(setAcademics,a=>({...a,subjects:a.subjects.filter(s=>s.id!==id),classSubjects:Object.fromEntries(Object.entries(a.classSubjects).map(([name,ids])=>[name,ids.filter(x=>x!==id)]))}));
-    },
-    toggleClassSubject(className,id) {
-      updateState(setAcademics,a=>{
-        const ids = a.classSubjects[className] || [];
-        const next = ids.includes(id) ? ids.filter(x=>x!==id) : [...ids,id];
-        return {...a,classSubjects:{...a.classSubjects,[className]:next}};
-      });
-    },
-    resetAcademics() { const reset = structuredClone(seedAcademics); persist(reset); setAcademics(reset); },
-  }),[academics]);
-  return <AcademicsContext.Provider value={methods}>{children}</AcademicsContext.Provider>;
-}
-export function useAcademics() {
-  const value = useContext(AcademicsContext);
-  if (!value) throw new Error('useAcademics must be inside AcademicsProvider');
-  return value;
-}
+import { useSchool, uid } from './SchoolContext';
+import { planStudentMoves,planTeacherMoves } from '../utils/sectionTransfer';
+export function AcademicsProvider({children}){return children;}
+export function useAcademics(){const {academics,mutate,busy}=useSchool();return {academics,busy,
+ addClass(name){return mutate(s=>{s.academics.classes.push({id:uid('CLS'),name,sections:['A']});s.academics.classes.sort((a,b)=>Number(a.name)-Number(b.name)||a.name.localeCompare(b.name));s.academics.classSubjects[name]=[];});},
+ removeClass(name){return mutate(s=>{s.academics.classes=s.academics.classes.filter(x=>x.name!==name);delete s.academics.classSubjects[name];});},
+ addSection(name,section){return mutate(s=>{s.academics.classes.find(x=>x.name===name).sections.push(section);});},
+ removeSection(name,section,target=''){return mutate(s=>{const c=s.academics.classes.find(x=>x.name===name);if(!c||c.sections.length<2||!c.sections.includes(section))throw new Error('Keep at least one section.');const used=s.students.some(x=>x.className===name&&x.section===section)||s.teachers.some(t=>t.assignments.some(a=>a.className===name&&a.section===section));if(used&&(!c.sections.includes(target)||target===section))throw new Error('Select another section.');if(used){for(const m of planStudentMoves(s.students,name,section,target)){Object.assign(s.students.find(x=>x.id===m.id),{section:m.section,roll:m.roll});}for(const m of planTeacherMoves(s.teachers,name,section,target)){s.teachers.find(x=>x.id===m.id).assignments=m.assignments;}}c.sections=c.sections.filter(x=>x!==section);});},
+ addSubject(data){return mutate(s=>{s.academics.subjects.push({...data,id:uid('SUB')});});},
+ editSubject(id,data){return mutate(s=>{Object.assign(s.academics.subjects.find(x=>x.id===id),data,{id});});},
+ removeSubject(id){return mutate(s=>{s.academics.subjects=s.academics.subjects.filter(x=>x.id!==id);for(const key of Object.keys(s.academics.classSubjects))s.academics.classSubjects[key]=s.academics.classSubjects[key].filter(x=>x!==id);});},
+ toggleClassSubject(name,id){return mutate(s=>{const arr=s.academics.classSubjects[name]||[];s.academics.classSubjects[name]=arr.includes(id)?arr.filter(x=>x!==id):[...arr,id];});},
+ setAcademicYear(year){return mutate(s=>{if(s.students.length&&year!==s.academics.activeYear)throw new Error('Year switching with enrolled students needs the promotion/history module.');if(!s.academics.years.includes(year))s.academics.years.push(year);s.academics.activeYear=year;});}
+};}

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"example.com/school-management/backend/internal/auth"
+	"example.com/school-management/backend/internal/school"
 	"example.com/school-management/backend/internal/storage"
 )
 
@@ -28,7 +29,7 @@ func main() {
 	}
 	for _, name := range []string{"users", "sessions", "academic_years", "classes", "sections", "subjects",
 		"class_subjects", "students", "enrollments", "teachers", "teacher_assignments",
-		"attendance", "routines", "exams", "marks", "notices", "demo_notes"} {
+		school.Collection, "attendance", "routines", "exams", "marks", "notices", "demo_notes"} {
 		if err := store.EnsureCollection(name); err != nil {
 			log.Fatal(err)
 		}
@@ -39,6 +40,9 @@ func main() {
 	}
 	httpAuth := auth.NewHTTP(service, secureCookie)
 	mux := http.NewServeMux()
+	schoolHTTP := school.HTTP{Store: store, Auth: service}
+	mux.HandleFunc("GET /api/school", httpAuth.RequireRoles("admin", "teacher", "student")(schoolHTTP.Get))
+	mux.HandleFunc("PUT /api/school", httpAuth.RequireRoles("admin")(schoolHTTP.Put))
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
 		respond(w, 200, map[string]string{"status": "success", "message": "Go backend connected!", "storage": "json files ready", "auth": "ready"})
 	})

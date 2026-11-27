@@ -13,6 +13,7 @@ export default function SectionDeleteDialog({ className, section, onClose, onSuc
   const { students, editStudent } = useStudents();
   const { teachers, editTeacher } = useTeachers();
   const [target, setTarget] = useState('');
+  const [error,setError]=useState(''); const [busy,setBusy]=useState(false);
 
   const currentClass = academics.classes.find(item => item.name === className);
   const destinations = currentClass?.sections.filter(item => item !== section) || [];
@@ -35,22 +36,7 @@ export default function SectionDeleteDialog({ className, section, onClose, onSuc
   const changedRolls = studentMoves.filter(move => move.roll !== move.previousRoll);
   const canRemove = Boolean(currentClass) && !lastSection && (!isUsed || validTarget);
 
-  function confirmRemoval() {
-    if (!canRemove) return;
-
-    if (isUsed) {
-      // Coordinated updates for frontend demo state. The backend will later
-      // perform this as one validated storage operation.
-      studentMoves.forEach(move => editStudent(move.id, { section: move.section, roll: move.roll }));
-      teacherMoves.forEach(move => editTeacher(move.id, { assignments: move.assignments }));
-    }
-
-    removeSection(className, section);
-    const suffix = isUsed
-      ? ` ${studentMoves.length} student(s) and ${affectedTeacherAssignments} teaching assignment(s) moved to Section ${target}.`
-      : '';
-    onSuccess(`Section ${section} removed from Class ${className}.${suffix}`);
-  }
+  async function confirmRemoval(){if(!canRemove||busy)return;setBusy(true);setError('');try{await removeSection(className,section,isUsed?target:'');onSuccess(`Section ${section} removed from Class ${className}. ${isUsed?'Linked profiles transferred.':''}`);}catch(e){setError(e.message);}finally{setBusy(false);}}
 
   return (
     <ModalShell
@@ -63,7 +49,7 @@ export default function SectionDeleteDialog({ className, section, onClose, onSuc
         <button type="button" className={secondaryButton} onClick={onClose}>Cancel</button>
         <button
           type="button"
-          disabled={!canRemove}
+          disabled={!canRemove||busy}
           onClick={confirmRemoval}
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-[12px] font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
@@ -71,7 +57,7 @@ export default function SectionDeleteDialog({ className, section, onClose, onSuc
         </button>
       </>}
     >
-      <div className="space-y-4">
+      <div className="space-y-4">{error&&<p role="alert" className="text-sm text-red-700">{error}</p>}
         <div className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
           <AlertTriangle size={19} className="mt-0.5 shrink-0 text-amber-600"/>
           <div>

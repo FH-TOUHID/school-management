@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom';
 import AttendanceChart from '../components/AttendanceChart';
 import { notices, statistics, todaySchedule } from '../data/mockData';
 import { useStudents } from '../context/StudentsContext';
+import { useSchool } from '../context/SchoolContext';
 
 const statIcons = { students: GraduationCap, teachers: UsersRound, attendance: CalendarCheck2, classes: Layers3 };
 const avatarTones = {
@@ -51,20 +52,21 @@ function SummaryCard({ item, index }) {
 
 export default function AdminDashboard() {
   const { students } = useStudents();
+  const {teachers,academics}=useSchool();
   const recentStudents = useMemo(() => students.slice(0, 7).map((student) => ({ ...student, className: `Class ${student.className}`, initials: student.name.split(' ').slice(0, 2).map((n) => n[0]).join('').toUpperCase(), tone: 'mint' })), [students]);
-  const dashboardStatistics = useMemo(() => statistics.map((item) => item.icon === 'students' ? { ...item, value: String(students.length), change: 'Demo', detail: 'profiles in browser' } : item), [students]);
+  const dashboardStatistics = statistics.map(item=>({...item,value:item.icon==='students'?String(students.length):item.icon==='teachers'?String(teachers.length):item.icon==='classes'?String(academics.classes.reduce((n,c)=>n+c.sections.length,0)):'—',change:item.icon==='attendance'?'Pending':'Live',detail:item.icon==='attendance'?'CP4 integration':'saved school records'}));
   const [query, setQuery] = useState('');
   const [showAllStudents, setShowAllStudents] = useState(false);
   const filteredStudents = useMemo(() => recentStudents.filter((student) =>
     `${student.name} ${student.id} ${student.className} ${student.section}`.toLowerCase().includes(query.toLowerCase().trim())
-  ), [query]);
+  ), [query,recentStudents]);
   const visibleStudents = showAllStudents ? filteredStudents : filteredStudents.slice(0, 4);
 
   return (
     <div className="space-y-6 sm:space-y-7 animate-enter">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-[#84CC16]">ADMIN WORKSPACE <span className="mx-1 text-zinc-400">·</span> 2026</p>
+          <p className="text-xs font-semibold text-[#84CC16]">ADMIN WORKSPACE <span className="mx-1 text-zinc-400">·</span> {academics.activeYear}</p>
           <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.9px] text-[#18181B] sm:text-[32px]">Good to see you, Admin <span role="img" aria-label="waving hand">👋</span></h1>
           <p className="mt-2 text-sm text-zinc-500">Here’s what’s happening around your school today.</p>
         </div>
@@ -81,7 +83,7 @@ export default function AdminDashboard() {
         <p className="mt-3 max-w-[480px] text-[13px] leading-6 text-zinc-300">Stay close to student progress, teachers, attendance and everyday academic activities—all in one simple workspace.</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link to="/admin/academics" className="inline-flex items-center gap-2 rounded-xl bg-[#A3E635] px-4 py-3 text-xs font-extrabold text-[#18181B] transition hover:bg-[#BEF264]">Explore academics <ArrowRight size={16}/></Link>
-          <span className="text-[11px] text-zinc-400">Academic year 2026</span>
+          <span className="text-[11px] text-zinc-400">Academic year {academics.activeYear}</span>
         </div>
       </section>
 
@@ -90,11 +92,11 @@ export default function AdminDashboard() {
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {dashboardStatistics.map((item, index) => <SummaryCard key={item.label} item={item} index={index}/>)}
         </div>
-        <p className="mt-2.5 text-[11px] text-zinc-400">All figures on this dashboard are sample data for UI preview.</p>
+        <p className="mt-2.5 text-[11px] text-zinc-400">Directory counts are live. Attendance, routine and notices below are preview only until CP4/5.</p>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]">
-        <AttendanceChart />
+        <section className="rounded-[22px] border bg-white p-6"><h2 className="font-bold">Attendance overview</h2><p className="mt-3 text-sm text-zinc-500">Live attendance charts will be connected in CP4.</p></section>
         <section className="rounded-[22px] border border-[#E4E4E7] bg-white p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
@@ -103,9 +105,9 @@ export default function AdminDashboard() {
             </div>
             <span className="rounded-xl bg-[#F7FEE7] p-2.5 text-[#4D7C0F]"><CalendarCheck2 size={19}/></span>
           </div>
-          <p className="mt-2 text-xs text-zinc-500">A preview of the school timetable.</p>
+          <p className="mt-2 text-xs text-zinc-500">Routine data will be connected in CP4.</p>
           <div className="mt-5 space-y-3">
-            {todaySchedule.map((slot) => (
+            {[].map((slot) => (
               <div className="flex items-center gap-3 rounded-xl border border-[#F1F1F2] px-3 py-3.5" key={slot.time}>
                 <span className="w-[48px] shrink-0 text-center text-[12px] font-extrabold text-zinc-800">{slot.time}</span>
                 <span className="h-10 w-1 shrink-0 rounded-full" style={{backgroundColor:slot.accent}} />
@@ -130,7 +132,7 @@ export default function AdminDashboard() {
             </div>
             <label className="flex h-9 w-full items-center gap-2 rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3 text-zinc-500 focus-within:border-[#84CC16] sm:w-[195px]">
               <Search size={15} />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search sample students" aria-label="Search sample students" className="min-w-0 flex-1 bg-transparent text-[11px] text-zinc-900 outline-none placeholder:text-zinc-400"/>
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search students" aria-label="Search students" className="min-w-0 flex-1 bg-transparent text-[11px] text-zinc-900 outline-none placeholder:text-zinc-400"/>
             </label>
           </div>
           <div className="overflow-x-auto">
@@ -148,12 +150,12 @@ export default function AdminDashboard() {
                     <td className="py-3.5 pl-3 pr-6 text-right text-[11px] font-medium text-zinc-400">{student.id}</td>
                   </tr>
                 ))}
-                {visibleStudents.length === 0 && <tr><td colSpan={5} className="px-6 py-10 text-center text-sm text-zinc-500">No matching sample students.</td></tr>}
+                {visibleStudents.length === 0 && <tr><td colSpan={5} className="px-6 py-10 text-center text-sm text-zinc-500">No matching students.</td></tr>}
               </tbody>
             </table>
           </div>
           <div className="flex items-center justify-between border-t border-[#F1F1F2] px-5 py-3.5 sm:px-6">
-            <span className="text-[11px] text-zinc-500">Showing {visibleStudents.length} of {filteredStudents.length} sample students</span>
+            <span className="text-[11px] text-zinc-500">Showing {visibleStudents.length} of {filteredStudents.length} students</span>
             <button type="button" onClick={() => setShowAllStudents((v) => !v)} className="inline-flex items-center gap-1 text-[11px] font-bold text-[#4D7C0F] hover:underline">{showAllStudents ? 'Show less' : 'Show all'} <ChevronRight size={14}/></button>
           </div>
         </section>
@@ -166,8 +168,8 @@ export default function AdminDashboard() {
             </div>
             <span className="rounded-xl bg-[#F7FEE7] p-2.5 text-[#4D7C0F]"><Megaphone size={19}/></span>
           </div>
-          <div className="mt-5 space-y-4">
-            {notices.map((notice) => (
+          <div className="mt-5 space-y-4"><p className="text-sm text-zinc-500">Live notices will be connected in CP5.</p>
+            {[].map((notice) => (
               <div className="flex gap-3.5" key={notice.title}>
                 <div className="flex h-[58px] w-[52px] shrink-0 flex-col items-center justify-center rounded-xl bg-[#F4F4F5]">
                   <span className="text-lg font-extrabold leading-none">{notice.day}</span>

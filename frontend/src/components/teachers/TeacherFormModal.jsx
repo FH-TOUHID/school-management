@@ -5,13 +5,14 @@ import { useAcademics } from '../../context/AcademicsContext';
 
 const today = new Date().toISOString().slice(0,10);
 const blankAssignment = { className:'6',section:'A',subjectId:'SUB-03' };
-const blank = {name:'',designation:'Assistant Teacher',gender:'',phone:'',email:'',qualification:'',joiningDate:today,status:'Active',assignments:[blankAssignment]};
+const blank = {name:'',designation:'Assistant Teacher',gender:'',phone:'',email:'',qualification:'',joiningDate:today,status:'Active',assignments:[]};
 const newBlank = () => structuredClone(blank);
 
 export default function TeacherFormModal({teacher,onClose,onSave,teachers}) {
   const { academics }=useAcademics();
   const [form,setForm]=useState(()=>teacher?structuredClone(teacher):newBlank());
   const [errors,setErrors]=useState({});
+  const [saveError,setSaveError]=useState('');const [saving,setSaving]=useState(false);
   const editing=Boolean(teacher);
   const change=(field,value)=>{setForm(f=>({...f,[field]:value}));setErrors(e=>({...e,[field]:undefined}));};
   const changeAssignment=(index,field,value)=>setForm(f=>({...f,assignments:f.assignments.map((row,i)=>{
@@ -21,7 +22,7 @@ export default function TeacherFormModal({teacher,onClose,onSave,teachers}) {
   })}));
   const addAssignment=()=>setForm(f=>({...f,assignments:[...f.assignments,{className:academics.classes[0]?.name||'1',section:academics.classes[0]?.sections[0]||'A',subjectId:academics.classSubjects[academics.classes[0]?.name]?.[0]||''}]}));
   const removeAssignment=index=>setForm(f=>({...f,assignments:f.assignments.filter((_,i)=>i!==index)}));
-  function save(e){
+  async function save(e){
     e.preventDefault();
     const next={};
     if(form.name.trim().length<2)next.name='Enter a name of at least 2 characters.';
@@ -36,13 +37,13 @@ export default function TeacherFormModal({teacher,onClose,onSave,teachers}) {
       return;
     }
     const {id:_id,...rest}=form;
-    onSave({...rest,name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),assignments:form.assignments});
+    if(saving)return;setSaving(true);setSaveError('');try{const error=await onSave({...rest,name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),assignments:form.assignments});if(error)setSaveError(error);}finally{setSaving(false);}
   }
   const field=(name,props={})=>({...props,value:form[name],onChange:e=>change(name,e.target.value),className:inputClass,'aria-invalid':!!errors[name]});
-  const footer=<><button type="button" className={secondaryButton} onClick={onClose}>Cancel</button><button type="submit" form="teacher-form" className={primaryButton}><Save size={16}/>{editing?'Save changes':'Add teacher'}</button></>;
-  return <ModalShell title={editing?'Edit teacher details':'Add a new teacher'} icon={UserRoundPlus} onClose={onClose} description="Academic session 2026 · Staff information" footer={footer}>
-    <form id="teacher-form" onSubmit={save} className="space-y-6" noValidate>
-      <div className="rounded-xl border border-[#D9F99D] bg-[#F7FEE7] p-3.5 text-[12px] leading-5 text-[#3F6212]">Frontend demo only. Adding a teacher here does not create login credentials or modify Go JSON files.</div>
+  const footer=<><button type="button" className={secondaryButton} onClick={onClose}>Cancel</button><button type="submit" disabled={saving} form="teacher-form" className={primaryButton}><Save size={16}/>{editing?'Save changes':'Add teacher'}</button></>;
+  return <ModalShell title={editing?'Edit teacher details':'Add a new teacher'} icon={UserRoundPlus} onClose={onClose} description="School staff information" footer={footer}>
+    <form id="teacher-form" onSubmit={save} className="space-y-6" noValidate>{saveError&&<p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{saveError}</p>}
+      <div className="rounded-xl border border-[#D9F99D] bg-[#F7FEE7] p-3.5 text-[12px] leading-5 text-[#3F6212]">This profile is saved by the Go backend. Link a teacher login from Accounts.</div>
       <section className="space-y-4"><h3 className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-zinc-400">Personal information</h3>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2"><Field label="Full name" required error={errors.name}><input data-dialog-initial-focus {...field('name',{placeholder:'e.g. Samira Rahman',maxLength:80})}/></Field></div>

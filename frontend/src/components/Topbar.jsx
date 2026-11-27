@@ -40,7 +40,7 @@ export default function Topbar({ onMenuClick, menuOpen = false, menuTriggerRef }
         <div><p className="text-[11px] font-medium text-zinc-500">School overview <span className="px-1.5">/</span> <span className="text-zinc-800">{label}</span></p><p className="mt-1 hidden text-[12px] text-zinc-500 sm:block">{formatDate()}</p></div>
       </div>
       <div className="flex items-center gap-2.5 sm:gap-4" ref={containerRef}>
-        <span className="hidden items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3 py-2 text-[11px] font-semibold text-zinc-500 md:inline-flex"><span className="size-1.5 rounded-full bg-[#84CC16]"/> Academic demo data</span>
+        <span className="hidden items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3 py-2 text-[11px] font-semibold text-zinc-500 md:inline-flex"><span className="size-1.5 rounded-full bg-[#84CC16]"/> School directory connected</span>
         <div className="relative">
           <button type="button" className="relative flex size-10 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-zinc-800 transition-colors hover:bg-[#F7FEE7]" onClick={() => {setNotificationsOpen(v=>!v);setAccountOpen(false);}} aria-label="Notifications" aria-expanded={notificationsOpen}>
             {notificationsOpen ? <X size={19}/> : <Bell size={19}/>}<span className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-[#84CC16] ring-2 ring-white"/>

@@ -39,6 +39,7 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
   const classOptions = academics.classes.map(c=>c.name);
   const [form, setForm] = useState(() => student ? { ...student } : { ...initial, className: academics.classes[0]?.name || '', section: academics.classes[0]?.sections[0] || '' });
   const [errors, setErrors] = useState({});
+  const [saveError,setSaveError]=useState('');const [saving,setSaving]=useState(false);
   const dialogRef = useDialogAccessibility(onClose);
   const editing = mode === 'edit';
   const sectionOptions = academics.classes.find(c=>c.name===form.className)?.sections || []; 
@@ -47,7 +48,7 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
     setForm((previous) => ({ ...previous, [field]: value }));
     setErrors((previous) => ({ ...previous, [field]: undefined, roll: field === 'className' || field === 'section' ? undefined : previous.roll }));
   }
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     const nextErrors = validate(form, students, student?.id);
     if (!academics.classes.some(c=>c.name===form.className && c.sections.includes(form.section))) {
@@ -63,7 +64,7 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
       return;
     }
     const { id: _id, academicYear: _year, ...fields } = form;
-    onSave({ ...fields, name: form.name.trim(), roll: String(Number(form.roll)), email: form.email.trim(), phone: form.phone.trim() });
+    if(saving)return;setSaving(true);setSaveError('');try{const error=await onSave({ ...fields, name: form.name.trim(), roll: String(Number(form.roll)), email: form.email.trim(), phone: form.phone.trim() });if(error)setSaveError(error);}finally{setSaving(false);}
   }
   const input = (field, props = {}) => ({ ...props, value: form[field] || '', onChange: (event) => set(field, event.target.value), className: fieldClass, 'aria-invalid': Boolean(errors[field]) });
 
@@ -73,13 +74,13 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-zinc-100 bg-white px-5 py-4 sm:px-7 sm:py-5">
           <div className="flex items-center gap-3">
             <span className="flex size-11 items-center justify-center rounded-xl bg-[#F7FEE7] text-[#4D7C0F]"><GraduationCap size={22}/></span>
-            <div><h2 id="student-form-title" className="text-base font-extrabold tracking-tight sm:text-lg">{editing ? 'Edit student details' : 'Add a new student'}</h2><p className="mt-1 text-[11px] text-zinc-500">Academic session 2026 · Profile information</p></div>
+            <div><h2 id="student-form-title" className="text-base font-extrabold tracking-tight sm:text-lg">{editing ? 'Edit student details' : 'Add a new student'}</h2><p className="mt-1 text-[11px] text-zinc-500">School profile information</p></div>
           </div>
           <button type="button" onClick={onClose} aria-label="Close student form" className="rounded-xl p-2.5 text-zinc-500 hover:bg-zinc-100"><X size={19}/></button>
         </div>
         <form onSubmit={submit} noValidate className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin]" id="student-form">
-          <div className="space-y-5 px-5 py-5 sm:px-7 sm:py-6">
-            <div className="rounded-xl border border-[#D9F99D] bg-[#F7FEE7] px-4 py-3 text-[12px] leading-5 text-[#3F6212]"><Info size={16} className="mr-2 inline"/>This creates a <strong>demo profile only</strong>. Student login credentials will be created by Admin using the Go backend in a later phase.</div>
+          <div className="space-y-5 px-5 py-5 sm:px-7 sm:py-6">{saveError&&<p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{saveError}</p>}
+            <div className="rounded-xl border border-[#D9F99D] bg-[#F7FEE7] px-4 py-3 text-[12px] leading-5 text-[#3F6212]"><Info size={16} className="mr-2 inline"/>This profile is saved by the Go backend. Link a student login from Accounts.</div>
             <div>
               <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.14em] text-zinc-400">Personal information</p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -105,7 +106,7 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
         </form>
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-zinc-100 bg-white px-4 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:gap-3 sm:px-7 sm:py-4">
           <button type="button" onClick={onClose} className="rounded-xl border border-[#E4E4E7] px-4 py-3 text-[12px] font-bold text-zinc-700 hover:bg-zinc-50">Cancel</button>
-          <button type="submit" form="student-form" className="inline-flex items-center gap-2 rounded-xl bg-[#18181B] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#333339]"><Save size={16}/>{editing ? 'Save changes' : 'Add student'}</button>
+          <button type="submit" disabled={saving} form="student-form" className="inline-flex items-center gap-2 rounded-xl bg-[#18181B] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#333339]"><Save size={16}/>{editing ? 'Save changes' : 'Add student'}</button>
         </div>
       </section>
     </div>,
