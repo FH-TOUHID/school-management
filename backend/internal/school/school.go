@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"example.com/school-management/backend/internal/auth"
@@ -217,6 +218,7 @@ var yearConflict = errors.New("Cannot switch academic year with existing student
 type HTTP struct {
 	Store *storage.Store
 	Auth  *auth.Service
+	Mutex *sync.Mutex
 }
 
 func (h HTTP) read() (Snapshot, error) {
@@ -317,6 +319,7 @@ func scope(s Snapshot, uid, role string) Snapshot {
 	return s
 }
 func (h HTTP) Put(w http.ResponseWriter, r *http.Request) {
+	defer h.lock()()
 	if !strings.HasPrefix(strings.ToLower(r.Header.Get("Content-Type")), "application/json") {
 		fail(w, 415, "JSON required")
 		return
@@ -340,6 +343,10 @@ func (h HTTP) Put(w http.ResponseWriter, r *http.Request) {
 	}
 	if e = validate(s, accounts); e != nil {
 		fail(w, 400, e.Error())
+		return
+	}
+	if e = h.checkOperationReferences(s); e != nil {
+		fail(w, 409, e.Error())
 		return
 	}
 	next, e := h.save(s)

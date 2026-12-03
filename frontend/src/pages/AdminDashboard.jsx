@@ -5,8 +5,10 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import AttendanceChart from '../components/AttendanceChart';
-import { notices, statistics, todaySchedule } from '../data/mockData';
+import { useOperations } from '../context/OperationsContext';
+import { todayISO, offsetISO } from '../data/seedOperations';
+import { periods } from '../components/operations/OperationsUI';
+import { statistics } from '../data/mockData';
 import { useStudents } from '../context/StudentsContext';
 import { useSchool } from '../context/SchoolContext';
 
@@ -54,7 +56,15 @@ export default function AdminDashboard() {
   const { students } = useStudents();
   const {teachers,academics}=useSchool();
   const recentStudents = useMemo(() => students.slice(0, 7).map((student) => ({ ...student, className: `Class ${student.className}`, initials: student.name.split(' ').slice(0, 2).map((n) => n[0]).join('').toUpperCase(), tone: 'mint' })), [students]);
-  const dashboardStatistics = statistics.map(item=>({...item,value:item.icon==='students'?String(students.length):item.icon==='teachers'?String(teachers.length):item.icon==='classes'?String(academics.classes.reduce((n,c)=>n+c.sections.length,0)):'—',change:item.icon==='attendance'?'Pending':'Live',detail:item.icon==='attendance'?'CP4 integration':'saved school records'}));
+  const {attendance,routine}=useOperations();
+  const today=todayISO();
+  const todays=attendance.filter(a=>a.date===today);
+  const present=todays.filter(a=>a.status==='present').length;
+  const chartDays=Array.from({length:7},(_,i)=>{const date=offsetISO(i-6);const rows=attendance.filter(a=>a.date===date);const count=rows.filter(a=>a.status==='present').length;return {date,total:rows.length,count,rate:rows.length?Math.round(count/rows.length*100):null};});
+  const weekday=new Date(today+'T12:00:00').getDay();
+  const todaysRoutine=routine.filter(r=>r.weekday===weekday).sort((a,b)=>a.period-b.period);
+  const schedule=todaysRoutine.map(r=>({id:r.id,time:`P${r.period}`,title:academics.subjects.find(s=>s.id===r.subjectId)?.name||'Subject',meta:`Class ${r.className} · ${r.section} · ${teachers.find(t=>t.id===r.teacherId)?.name||'Teacher'}`,period:periods.find(p=>p.id===r.period)?.time,accent:'#A3E635'}));
+  const dashboardStatistics = statistics.map(item=>({...item,value:item.icon==='students'?String(students.length):item.icon==='teachers'?String(teachers.length):item.icon==='classes'?String(academics.classes.reduce((n,c)=>n+c.sections.length,0)):(todays.length?`${Math.round(present/todays.length*100)}%`:'—'),change:'Live',detail:item.icon==='attendance'?`${present}/${todays.length} marked present`:'saved school records'}));
   const [query, setQuery] = useState('');
   const [showAllStudents, setShowAllStudents] = useState(false);
   const filteredStudents = useMemo(() => recentStudents.filter((student) =>
@@ -92,11 +102,11 @@ export default function AdminDashboard() {
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {dashboardStatistics.map((item, index) => <SummaryCard key={item.label} item={item} index={index}/>)}
         </div>
-        <p className="mt-2.5 text-[11px] text-zinc-400">Directory counts are live. Attendance, routine and notices below are preview only until CP4/5.</p>
+        <p className="mt-2.5 text-[11px] text-zinc-400">Directory, attendance and routine are live. Notices will be integrated in CP5. Refresh for updates from other devices.</p>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]">
-        <section className="rounded-[22px] border bg-white p-6"><h2 className="font-bold">Attendance overview</h2><p className="mt-3 text-sm text-zinc-500">Live attendance charts will be connected in CP4.</p></section>
+        <section className="rounded-[22px] border bg-white p-6"><h2 className="font-bold">Attendance overview</h2><p className="mt-2 text-xs text-zinc-500">Last 7 calendar days · present / marked records</p><div className="mt-5 grid grid-cols-7 gap-2 items-end">{chartDays.map(d=><div key={d.date} className="min-w-0 text-center"><p className="text-[10px] font-bold text-zinc-600">{d.rate===null?'—':`${d.rate}%`}</p><div className="mt-2 flex h-28 items-end rounded-lg bg-zinc-100" title={`${d.count} present of ${d.total} marked`}><div className="w-full rounded-lg bg-[#A3E635]" style={{height:`${d.rate||0}%`}}/></div><p className="mt-2 text-[10px] text-zinc-500">{d.date.slice(5)}</p></div>)}</div></section>
         <section className="rounded-[22px] border border-[#E4E4E7] bg-white p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
@@ -105,10 +115,10 @@ export default function AdminDashboard() {
             </div>
             <span className="rounded-xl bg-[#F7FEE7] p-2.5 text-[#4D7C0F]"><CalendarCheck2 size={19}/></span>
           </div>
-          <p className="mt-2 text-xs text-zinc-500">Routine data will be connected in CP4.</p>
+          <p className="mt-2 text-xs text-zinc-500">{schedule.length?"Today’s scheduled classes":"No periods scheduled today."}</p>
           <div className="mt-5 space-y-3">
-            {[].map((slot) => (
-              <div className="flex items-center gap-3 rounded-xl border border-[#F1F1F2] px-3 py-3.5" key={slot.time}>
+            {schedule.map((slot) => (
+              <div className="flex items-center gap-3 rounded-xl border border-[#F1F1F2] px-3 py-3.5" key={slot.id}>
                 <span className="w-[48px] shrink-0 text-center text-[12px] font-extrabold text-zinc-800">{slot.time}</span>
                 <span className="h-10 w-1 shrink-0 rounded-full" style={{backgroundColor:slot.accent}} />
                 <div className="min-w-0 flex-1">
@@ -186,7 +196,7 @@ export default function AdminDashboard() {
           <Link to="/admin/notices" className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#4D7C0F] hover:underline">Open notice board <ArrowRight size={14}/></Link>
         </section>
       </div>
-      <div className="pb-1 text-center text-[11px] text-zinc-400">EduSphere • University project preview • UI checkpoint 3</div>
+      <div className="pb-1 text-center text-[11px] text-zinc-400">EduSphere • University project preview • Backend checkpoint 4</div>
     </div>
   );
 }

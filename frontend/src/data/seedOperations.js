@@ -1,10 +1,11 @@
 // Entirely fictional UI demo records. Backend JSON persistence will replace this later.
-function localISO(date) {
-  const d = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-  return d.toISOString().slice(0, 10);
+function schoolISO(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+  const values = Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  return `${values.year}-${values.month}-${values.day}`;
 }
-export const todayISO = () => localISO(new Date());
-export const offsetISO = days => { const d = new Date(); d.setDate(d.getDate() + days); return localISO(d); };
+export const todayISO = () => schoolISO(new Date());
+export const offsetISO = days => schoolISO(new Date(Date.now()+days*86400000));
 
 export const seedOperations = {
   attendance: [],
