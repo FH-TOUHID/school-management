@@ -56,7 +56,8 @@ export default function AdminDashboard() {
   const { students } = useStudents();
   const {teachers,academics}=useSchool();
   const recentStudents = useMemo(() => students.slice(0, 7).map((student) => ({ ...student, className: `Class ${student.className}`, initials: student.name.split(' ').slice(0, 2).map((n) => n[0]).join('').toUpperCase(), tone: 'mint' })), [students]);
-  const {attendance,routine}=useOperations();
+  const {attendance,routine,notices}=useOperations();
+  const recentNotices=[...notices].filter(n=>n.published).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.createdAt.localeCompare(a.createdAt)).slice(0,3).map(n=>({...n,day:n.createdAt.slice(8,10),month:new Date(n.createdAt+"T12:00:00").toLocaleDateString("en-BD",{month:"short"}),subtitle:n.body}));
   const today=todayISO();
   const todays=attendance.filter(a=>a.date===today);
   const present=todays.filter(a=>a.status==='present').length;
@@ -102,7 +103,7 @@ export default function AdminDashboard() {
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {dashboardStatistics.map((item, index) => <SummaryCard key={item.label} item={item} index={index}/>)}
         </div>
-        <p className="mt-2.5 text-[11px] text-zinc-400">Directory, attendance and routine are live. Notices will be integrated in CP5. Refresh for updates from other devices.</p>
+        <p className="mt-2.5 text-[11px] text-zinc-400">School records and notices are live. Refresh for updates from other devices.</p>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,1fr)]">
@@ -178,9 +179,9 @@ export default function AdminDashboard() {
             </div>
             <span className="rounded-xl bg-[#F7FEE7] p-2.5 text-[#4D7C0F]"><Megaphone size={19}/></span>
           </div>
-          <div className="mt-5 space-y-4"><p className="text-sm text-zinc-500">Live notices will be connected in CP5.</p>
-            {[].map((notice) => (
-              <div className="flex gap-3.5" key={notice.title}>
+          <div className="mt-5 space-y-4">{!recentNotices.length&&<p className="text-sm text-zinc-500">No published notices yet.</p>}
+            {recentNotices.map((notice) => (
+              <div className="flex gap-3.5" key={notice.id}>
                 <div className="flex h-[58px] w-[52px] shrink-0 flex-col items-center justify-center rounded-xl bg-[#F4F4F5]">
                   <span className="text-lg font-extrabold leading-none">{notice.day}</span>
                   <span className="mt-1 text-[9px] font-bold tracking-[0.13em] text-zinc-500">{notice.month}</span>
@@ -196,7 +197,7 @@ export default function AdminDashboard() {
           <Link to="/admin/notices" className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#4D7C0F] hover:underline">Open notice board <ArrowRight size={14}/></Link>
         </section>
       </div>
-      <div className="pb-1 text-center text-[11px] text-zinc-400">EduSphere • University project preview • Backend checkpoint 4</div>
+      <div className="pb-1 text-center text-[11px] text-zinc-400">EduSphere • University project • Backend checkpoint 5</div>
     </div>
   );
 }

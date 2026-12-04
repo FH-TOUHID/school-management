@@ -349,6 +349,10 @@ func (h HTTP) Put(w http.ResponseWriter, r *http.Request) {
 		fail(w, 409, e.Error())
 		return
 	}
+	if e = h.checkAssessmentReferences(s); e != nil {
+		fail(w, 409, e.Error())
+		return
+	}
 	next, e := h.save(s)
 	if errors.Is(e, conflict) || errors.Is(e, yearConflict) {
 		fail(w, 409, e.Error())

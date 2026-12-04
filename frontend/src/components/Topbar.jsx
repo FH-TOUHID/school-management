@@ -45,7 +45,7 @@ export default function Topbar({ onMenuClick, menuOpen = false, menuTriggerRef }
           <button type="button" className="relative flex size-10 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-zinc-800 transition-colors hover:bg-[#F7FEE7]" onClick={() => {setNotificationsOpen(v=>!v);setAccountOpen(false);}} aria-label="Notifications" aria-expanded={notificationsOpen}>
             {notificationsOpen ? <X size={19}/> : <Bell size={19}/>}<span className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-[#84CC16] ring-2 ring-white"/>
           </button>
-          {notificationsOpen && <div className="absolute right-0 top-12 z-50 w-[min(310px,calc(100vw-32px))] rounded-2xl border border-[#E4E4E7] bg-white p-4 shadow-[0_20px_60px_rgba(0,0,0,0.12)]"><h3 className="text-sm font-bold text-zinc-900">Notifications</h3><p className="mt-1 text-xs leading-5 text-zinc-500">UI preview. Live notifications will be connected later.</p><div className="mt-4 rounded-xl bg-[#F7FEE7] p-3 text-xs font-medium text-[#365314]">Academic session 2026 is active.</div></div>}
+          {notificationsOpen && <div className="absolute right-0 top-12 z-50 w-[min(310px,calc(100vw-32px))] rounded-2xl border border-[#E4E4E7] bg-white p-4 shadow-[0_20px_60px_rgba(0,0,0,0.12)]"><h3 className="text-sm font-bold text-zinc-900">Notifications</h3><p className="mt-1 text-xs leading-5 text-zinc-500">Open the notice board for school announcements.</p><div className="mt-4 rounded-xl bg-[#F7FEE7] p-3 text-xs font-medium text-[#365314]">Check the latest published notices.</div></div>}
         </div>
         <div className="h-8 w-px bg-[#E4E4E7]"/>
         <div className="relative">
