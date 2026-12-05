@@ -41,7 +41,7 @@ export default function PortalLayout() {
   const current=menus[role].find(m=>location.pathname.endsWith('/'+m.key));
   const [previousPath, setPreviousPath] = useState(location.pathname);
   if (previousPath !== location.pathname) { setPreviousPath(location.pathname); setOpen(false); setNotificationOpen(false); }
-  useEffect(()=>{window.scrollTo(0,0);document.title=`${current?.title||'Dashboard'} · EduSphere`;},[location.pathname,current?.title]);
+  useEffect(()=>{window.scrollTo(0,0);document.title=`${current?.title||'Dashboard'} · SMS`;},[location.pathname,current?.title]);
   useEffect(()=>{
     const onKey=e=>{if(e.key==='Escape'){setOpen(false);setNotificationOpen(false);}};
     const onPointer=e=>{if(!notificationRef.current?.contains(e.target))setNotificationOpen(false);};
@@ -67,7 +67,7 @@ export default function PortalLayout() {
       <div className="flex h-[88px] shrink-0 items-center justify-between px-6">
         <NavLink to={`/${role}/dashboard`} onClick={()=>setOpen(false)} className="flex min-w-0 items-center gap-3">
           <span className="flex size-11 items-center justify-center rounded-[14px] bg-[#A3E635] text-[#18181B]"><School size={25}/></span>
-          <span><span className="block text-[19px] font-extrabold tracking-tight">Edu<span className="text-[#A3E635]">Sphere</span></span><span className="block text-[10px] uppercase tracking-[.18em] text-zinc-500">{role} workspace</span></span>
+          <span><span className="block text-[19px] font-extrabold tracking-tight">S<span className="text-[#A3E635]">MS</span></span><span className="block text-[10px] uppercase tracking-[.08em] text-zinc-500">School Management System</span></span>
         </NavLink>
         <button ref={menuCloseRef} aria-label="Close menu" onClick={()=>setOpen(false)} className="p-2 text-zinc-400 lg:hidden"><X size={21}/></button>
       </div>

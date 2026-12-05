@@ -3,7 +3,7 @@ import { CheckCheck, Clock3, Save, Search, UserRoundX, UsersRound } from 'lucide
 import { useAcademics } from '../context/useAcademics';
 import { useStudents } from '../context/useStudents';
 import { useOperations } from '../context/useOperations';
-import { InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { InfoNotice, EmptyState, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
 import { dateDisplay } from '../components/operations/operationConstants';
 import { todayISO } from '../utils/schoolDates';
 import { inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
@@ -48,10 +48,9 @@ export default function AttendancePage() {
   function mark(id,status){if(operationsBusy)return;setDraft(prev=>({...prev,[scope]:{...(prev[scope]||{}),[id]:status}}));}
   function bulkPresent(){setDraft(prev=>({...prev,[scope]:{...(prev[scope]||{}),...Object.fromEntries(roster.map(s=>[s.id,'present']))}}));}
   async function save(){try{await saveAttendance(date,roster.filter(s=>values[s.id]).map(s=>({studentId:s.id,status:values[s.id]})),className,section);setDraft(p=>({...p,[scope]:{}}));setToast('Attendance saved for '+dateDisplay(date));}catch(e){setToast(e.message);}}
-  useEffect(()=>{document.title='Attendance · EduSphere';},[]);
+  useEffect(()=>{document.title='Attendance · SMS';},[]);
   return <div className="animate-enter space-y-6 pb-4 sm:space-y-7">
     <PageHeading eyebrow="DAILY OPERATIONS" title="Student attendance" subtitle="Keep every class on track with an effortless daily roll call." action={<button className={primaryButton} onClick={save} disabled={operationsBusy||!roster.length||!marked}><Save size={17}/> Save attendance</button>}/>
-    <HeroBanner label="Attendance workspace" title="Every school day" accent="counts." subtitle="Select a class, mark attendance and save your changes. Historical records remain available for quick review." badge={`Academic session ${academics.activeYear}`}/>
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"><MetricCard dark label="Students in section" value={roster.length} caption={`Class ${className} · Section ${section}`} icon={UsersRound}/><MetricCard label="Present" value={count('present')} caption="Marked present today" icon={CheckCheck}/><MetricCard label="Absent" value={count('absent')} caption="Needs attendance follow-up" icon={UserRoundX}/><MetricCard label="Unmarked" value={roster.length-marked} caption="Pending review" icon={Clock3}/></div>
     <div className="rounded-[22px] border border-[#E4E4E7] bg-white">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-100 p-5 sm:p-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#84CC16]">CLASS ATTENDANCE</p><h2 className="mt-1 text-lg font-extrabold">Attendance register</h2><p className="mt-1 text-[11px] text-zinc-400">Daily attendance for active students only.</p></div><div className="flex gap-2 rounded-xl bg-zinc-100 p-1">{[['mark','Mark attendance'],['history','History']].map(([id,label])=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)} className={`rounded-lg px-3 py-2 text-[11px] font-bold ${tab===id?'bg-white text-zinc-900 shadow-sm':'text-zinc-500'}`}>{label}</button>)}</div></div>

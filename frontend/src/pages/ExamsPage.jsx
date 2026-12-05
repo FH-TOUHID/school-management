@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Award, BookCheck, BookOpenText, CheckCircle2, ClipboardList, FileCheck2, LockKeyhole, Plus, Save, Trash2, UnlockKeyhole } from 'lucide-react';
 import { useAcademics } from '../context/useAcademics';
 import { useOperations } from '../context/useOperations';
-import { InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { InfoNotice, EmptyState, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
 import { dateDisplay } from '../components/operations/operationConstants';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
 
@@ -62,11 +62,10 @@ export default function ExamsPage() {
     if(!complete){setError('Complete all subject marks for every active student before publishing.');return;}
     try{await publishExam(selected.id,true);setToast('Results published for the selected section.');setModal(null);}catch(e){setError(e.message);}
   }
-  useEffect(()=>{document.title='Exams and results · EduSphere';},[]);
+  useEffect(()=>{document.title='Exams and results · SMS';},[]);
   const published=exams.filter(x=>x.published).length;
   return <div className="animate-enter space-y-6 pb-4 sm:space-y-7">
     <PageHeading eyebrow="ASSESSMENT CENTER" title="Exams & results" subtitle="Set up exams, record marks and publish results with confidence." action={<button className={primaryButton} onClick={()=>{setExamForm({...initialExam,className:academics.classes[0]?.name||'',section:academics.classes[0]?.sections[0]||''});setError('');setModal({type:'create'});}}><Plus size={17}/> New exam</button>}/>
-    <HeroBanner label="Examination studio" title="Celebrate every" accent="milestone." subtitle="Record subject-wise marks, check completeness and release results when the entire class is ready." badge="Sample grading • 100 marks per subject"/>
     <div className="grid gap-3 sm:grid-cols-3"><MetricCard dark icon={ClipboardList} label="Total examinations" value={exams.length} caption="All class-specific exam sessions"/><MetricCard icon={Award} label="Published" value={published} caption="Results available to view"/><MetricCard icon={BookCheck} label="Draft examinations" value={exams.length-published} caption="Still awaiting publication"/></div>
     <section className="overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-100 p-5 sm:p-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.15em] text-[#84CC16]">EXAM WORKSPACE</p><h2 className="mt-1 text-lg font-extrabold">Manage results</h2><p className="mt-1 text-[11px] text-zinc-400">Choose an exam and work through each subject.</p></div><select aria-label="Select exam" className={`${inputClass} w-full sm:w-auto sm:max-w-[330px]`} value={selected?.id||''} onChange={e=>chooseExam(e.target.value)}>{exams.map(e=><option key={e.id} value={e.id}>{e.name} · {e.className}{e.section}</option>)}</select></div>

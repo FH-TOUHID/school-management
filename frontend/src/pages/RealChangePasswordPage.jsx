@@ -23,7 +23,7 @@ export default function RealChangePasswordPage() {
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F4F4F5] flex items-center justify-center p-4">
       <form onSubmit={onSubmit} className="w-full max-w-md bg-white border border-[#E4E4E7] rounded-3xl p-6 sm:p-9 shadow-sm space-y-5">
-        <span className="inline-block bg-[#A3E635] text-[#18181B] text-sm font-semibold px-3 py-2 rounded-lg">EduSphere</span>
+        <span className="inline-block bg-[#A3E635] text-[#18181B] text-sm font-semibold px-3 py-2 rounded-lg">SMS</span>
         <h1 className="text-2xl font-bold">Change your password</h1>
         <p className="text-[#71717A] text-sm">{user?.mustChangePassword ? "Before accessing your dashboard, replace your temporary password." : "Choose a new password for your school account."}</p>
         <label className="block text-sm font-medium">Current password<input type="password" autoComplete="current-password" required value={currentPassword} onChange={e=>setCurrentPassword(e.target.value)} className="mt-2 w-full border rounded-xl p-3"/></label>

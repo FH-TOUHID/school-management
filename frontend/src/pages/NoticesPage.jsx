@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BellRing, Bookmark, CalendarDays, Megaphone, Pencil, Plus, Search, Send, Trash2, UsersRound } from 'lucide-react';
 import { useOperations } from '../context/useOperations';
-import { InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { InfoNotice, EmptyState, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
 import { dateDisplay } from '../components/operations/operationConstants';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
 
@@ -26,10 +26,9 @@ export default function NoticesPage() {
     try{await saveNotice({...form,title:form.title.trim(),body:form.body.trim()});setModal(null);setToast(form.id?'Notice updated.':'Notice created.');}catch(e){setError(e.message);}
   }
   async function togglePublish(n) {try{await saveNotice({...n,published:!n.published});setToast(n.published?'Notice moved to draft.':'Notice published.');}catch(e){setToast(e.message);}}
-  useEffect(()=>{document.title='Notices · EduSphere';},[]);
+  useEffect(()=>{document.title='Notices · SMS';},[]);
   return <div className="animate-enter space-y-6 pb-4 sm:space-y-7">
     <PageHeading eyebrow="SCHOOL COMMUNICATION" title="Notice board" subtitle="Good communication keeps the whole school connected." action={<button onClick={openNew} className={primaryButton}><Plus size={17}/> Create notice</button>}/>
-    <HeroBanner label="School announcements" title="Keep everyone" accent="in the loop." subtitle="Create beautiful school notices, select who should see them, pin important updates and publish when ready." badge="Admin-managed communication"/>
     <div className="grid gap-3 sm:grid-cols-3"><MetricCard dark icon={Megaphone} label="Total notices" value={notices.length} caption="School announcement archive"/><MetricCard icon={BellRing} label="Published" value={active} caption="Visible to selected audience"/><MetricCard icon={Bookmark} label="Pinned notices" value={notices.filter(n=>n.pinned).length} caption="Highlighted at the top"/></div>
     <section className="overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-zinc-100 p-5 sm:p-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#84CC16]">ANNOUNCEMENT CENTER</p><h2 className="mt-1 text-lg font-extrabold">School updates <span className="text-[#84CC16]">{notices.length}</span></h2><p className="mt-1 text-[11px] text-zinc-400">Draft, publish or feature your latest notices.</p></div><div className="flex w-full flex-wrap gap-2 sm:w-auto"><label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-zinc-200 px-3 sm:w-52"><Search size={16} className="text-zinc-400"/><input className="min-w-0 flex-1 bg-transparent text-xs outline-none" placeholder="Search notices..." value={search} onChange={e=>setSearch(e.target.value)} aria-label="Search notices"/></label><select aria-label="Filter notice status" className={`${inputClass} w-auto`} value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All status</option><option value="published">Published</option><option value="draft">Draft</option></select></div></div>

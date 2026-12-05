@@ -14,7 +14,7 @@ export default function DashboardLayout() {
 
   const [previousPath, setPreviousPath] = useState(location.pathname);
   if (previousPath !== location.pathname) { setPreviousPath(location.pathname); setMenuOpen(false); }
-  useEffect(() => { window.scrollTo(0, 0); document.title = ({'/admin/students':'Student management','/admin/teachers':'Teacher management','/admin/academics':'Academic management','/admin/attendance':'Attendance','/admin/routine':'Class routine','/admin/exams':'Exams and results','/admin/notices':'Notice board'}[location.pathname] || 'Admin dashboard') + ' · EduSphere'; }, [location.pathname]);
+  useEffect(() => { window.scrollTo(0, 0); document.title = ({'/admin/students':'Student management','/admin/teachers':'Teacher management','/admin/academics':'Academic management','/admin/attendance':'Attendance','/admin/routine':'Class routine','/admin/exams':'Exams and results','/admin/notices':'Notice board'}[location.pathname] || 'Admin dashboard') + ' · SMS'; }, [location.pathname]);
   useEffect(() => {
     function handleEscape(event) { if (event.key === 'Escape') {setMenuOpen(false); menuTriggerRef.current?.focus({preventScroll:true});} }
     window.addEventListener('keydown', handleEscape);

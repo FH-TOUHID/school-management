@@ -15,8 +15,8 @@ function Brand({ dark = false }) {
         <School size={25} strokeWidth={2.2} aria-hidden="true" />
       </span>
       <span>
-        <strong className={`block text-[21px] font-extrabold tracking-[-0.9px] ${dark ? 'text-[#18181B]' : 'text-white'}`}>Edu<span className="text-[#84CC16]">Sphere</span></strong>
-        <span className={`block text-[9px] font-bold uppercase tracking-[0.27em] ${dark ? 'text-zinc-500' : 'text-zinc-500'}`}>School management</span>
+        <strong className={`block text-[21px] font-extrabold tracking-[-0.9px] ${dark ? 'text-[#18181B]' : 'text-white'}`}>S<span className="text-[#84CC16]">MS</span></strong>
+        <span className={`block text-[9px] font-bold uppercase tracking-[0.08em] ${dark ? 'text-zinc-500' : 'text-zinc-500'}`}>School Management System</span>
       </span>
     </div>
   );
@@ -47,7 +47,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => { document.title = 'Sign in · EduSphere'; }, []);
+  useEffect(() => { document.title = 'Sign in · SMS'; }, []);
   if (loading) return <main id="main-content" className="min-h-screen grid place-items-center bg-[#F4F4F5]" role="status">Checking your session…</main>;
   if (user) return <Navigate to={user.mustChangePassword ? '/change-password' : getHomeRoute(user.role)} replace />;
 
@@ -85,7 +85,7 @@ export default function LoginPage() {
           <p className="mt-5 max-w-[490px] text-[14px] leading-7 text-zinc-400">One connected workspace for students, teachers, attendance, classes, results and school notices.</p>
           <HeroPreview />
         </div>
-        <div className="relative z-10 flex items-center justify-between gap-4 text-[11px] text-zinc-500"><span>© {new Date().getFullYear()} EduSphere</span><span>Built for Bangladesh schools</span></div>
+        <div className="relative z-10 flex items-center justify-between gap-4 text-[11px] text-zinc-500"><span>© {new Date().getFullYear()} SMS</span><span>Built for Bangladesh schools</span></div>
       </section>
 
       <main id="main-content" tabIndex={-1} className="relative flex min-h-screen items-center justify-center px-5 py-8 sm:px-10 lg:px-12 xl:px-20">
@@ -95,7 +95,7 @@ export default function LoginPage() {
             <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-[11px] font-semibold text-zinc-600"><span className="size-2 rounded-full bg-[#84CC16]"/> School-managed access</span>
             <span className="hidden text-[11px] font-semibold text-zinc-500 sm:block">Single school platform</span>
           </div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#65A30D]">Welcome to EduSphere</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#65A30D]">Welcome to SMS</p>
           <h2 className="mt-3 text-[36px] font-extrabold leading-[1.16] tracking-[-1.5px] sm:text-[44px]">Welcome back<span className="text-[#84CC16]">.</span></h2>
           <p className="mt-3 text-[13px] leading-6 text-zinc-500">Sign in to manage your school day with ease.</p>
 

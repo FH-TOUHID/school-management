@@ -57,8 +57,8 @@ export default function Sidebar({ open, onClose }) {
               <School size={25} strokeWidth={2.2} />
             </span>
             <span>
-              <strong className="block text-[19px] font-extrabold tracking-[-0.6px]">Edu<span className="text-[#A3E635]">Sphere</span></strong>
-              <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-500">School management</span>
+              <strong className="block text-[19px] font-extrabold tracking-[-0.6px]">S<span className="text-[#A3E635]">MS</span></strong>
+              <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-500">School Management System</span>
             </span>
           </NavLink>
           <button ref={closeRef} type="button" onClick={onClose} className="rounded-lg p-2 text-zinc-400 hover:bg-white/10 lg:hidden" aria-label="Close menu">

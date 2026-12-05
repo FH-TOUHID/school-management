@@ -1,7 +1,7 @@
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, CalendarCheck2,
   ChevronRight, GraduationCap, Layers3, Megaphone,
-  Plus, Search, Sparkles, UsersRound,
+  Plus, Search, UsersRound,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -91,17 +91,6 @@ export default function AdminDashboard() {
         </Link>
       </div>
 
-      <section className="relative isolate overflow-hidden rounded-[24px] bg-[#18181B] px-6 py-7 text-white sm:px-8 sm:py-8 xl:px-10" aria-label="Welcome message">
-        <div className="pointer-events-none absolute -right-10 -top-28 -z-10 size-72 rounded-full border-[42px] border-[#A3E635]/20 sm:right-16" />
-        <div className="pointer-events-none absolute -bottom-44 right-[10%] -z-10 size-80 rounded-full border-[52px] border-white/5" />
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A3E635]/30 bg-[#A3E635]/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#C8F58B]"><Sparkles size={13}/> Every school day matters</span>
-        <h2 className="mt-4 max-w-[530px] text-2xl font-extrabold leading-[1.2] tracking-[-0.7px] sm:text-[30px]">One place for a <span className="text-[#A3E635]">smarter school day.</span></h2>
-        <p className="mt-3 max-w-[480px] text-[13px] leading-6 text-zinc-300">Stay close to student progress, teachers, attendance and everyday academic activities—all in one simple workspace.</p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link to="/admin/academics" className="inline-flex items-center gap-2 rounded-xl bg-[#A3E635] px-4 py-3 text-xs font-extrabold text-[#18181B] transition hover:bg-[#BEF264]">Explore academics <ArrowRight size={16}/></Link>
-          <span className="text-[11px] text-zinc-400">Academic year {academics.activeYear}</span>
-        </div>
-      </section>
 
       <div>
         <SectionHeading eyebrow="At a glance" title="School overview" />
@@ -202,7 +191,6 @@ export default function AdminDashboard() {
           <Link to="/admin/notices" className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#4D7C0F] hover:underline">Open notice board <ArrowRight size={14}/></Link>
         </section>
       </div>
-      <div className="pb-1 text-center text-[11px] text-zinc-400">EduSphere • University project • Backend checkpoint 5</div>
     </div>
   );
 }

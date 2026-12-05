@@ -79,7 +79,7 @@ export default function StudentsPage() {
     setModal(null); setPage(1); } catch(e){notify(e.message);return e.message;}
   }
   async function confirmDelete() { try {if (selected) { await deleteStudent(selected.id); notify(`${selected.name} deleted.`); } setModal(null); setPage(1);}catch(e){notify(e.message);} }
-  useEffect(() => { document.title = 'Student management · EduSphere'; }, []);
+  useEffect(() => { document.title = 'Student management · SMS'; }, []);
 
   return <div className="animate-enter space-y-6 pb-4 sm:space-y-7">
     <div className="flex flex-wrap items-start justify-between gap-4">
@@ -87,11 +87,6 @@ export default function StudentsPage() {
       <button type="button" onClick={() => setModal({ type: 'add' })} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#18181B] px-5 py-3 text-[12px] font-bold text-white shadow-[0_9px_25px_rgba(24,24,27,0.10)] transition hover:bg-zinc-700"><Plus size={18}/> Add student</button>
     </div>
 
-    <div className="relative isolate overflow-hidden rounded-[24px] bg-[#18181B] px-6 py-7 text-white sm:px-8 sm:py-8">
-      <div className="pointer-events-none absolute -right-10 -top-24 -z-10 size-64 rounded-full border-[50px] border-[#A3E635]/15"/>
-      <div className="pointer-events-none absolute bottom-[-120px] left-[40%] -z-10 size-56 rounded-full border-[38px] border-white/5"/>
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div><span className="inline-flex items-center gap-2 rounded-full border border-[#A3E635]/25 bg-[#A3E635]/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#C5F689]"><GraduationCap size={14}/> Student workspace</span><h2 className="mt-4 max-w-xl text-[22px] font-extrabold leading-[1.2] tracking-[-0.6px] sm:text-[28px]">Every learner, <span className="text-[#A3E635]">one clear view.</span></h2><p className="mt-2 max-w-lg text-[12px] leading-6 text-zinc-400">Search students, maintain profiles, and organize classes and sections—all from one simple workspace.</p></div><span className="flex shrink-0 items-center gap-2 self-start rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-[11px] font-semibold text-white"><span className="size-2 rounded-full bg-[#A3E635]"/> Saved records • {academics.activeYear}</span></div>
-    </div>
 
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"><MetricCard icon={UsersRound} label="Total students" value={counts.total} helper="In school directory" dark/><MetricCard icon={UserCheck} label="Active students" value={counts.active} helper="Currently marked active"/><MetricCard icon={UserRoundX} label="Inactive students" value={counts.inactive} helper="Inactive profiles"/><MetricCard icon={BookOpenText} label="Class sections" value={counts.sections} helper="With enrolled students"/></div>
 

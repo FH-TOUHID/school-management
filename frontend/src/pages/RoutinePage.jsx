@@ -3,7 +3,7 @@ import { CalendarDays, Clock3, Pencil, Plus, Trash2, UsersRound } from 'lucide-r
 import { useAcademics } from '../context/useAcademics';
 import { useTeachers } from '../context/useTeachers';
 import { useOperations } from '../context/useOperations';
-import { InfoNotice, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { InfoNotice, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
 import { days, periods } from '../components/operations/operationConstants';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
 
@@ -40,10 +40,9 @@ export default function RoutinePage() {
     if(busy){setError('This teacher is already assigned to another class during that period.');return;}
     try{await saveRoutine({...form,weekday:Number(form.weekday),period:Number(form.period),className,section});setModal(null);setToast('Class routine updated.');}catch(e){setError(e.message);}
   }
-  useEffect(()=>{document.title='Class routine · EduSphere';},[]);
+  useEffect(()=>{document.title='Class routine · SMS';},[]);
   return <div className="animate-enter space-y-6 pb-4 sm:space-y-7">
     <PageHeading eyebrow="CLASS PLANNING" title="Class routine" subtitle="A balanced week starts with a beautifully organized timetable." action={<button className={primaryButton} disabled={!section||operationsBusy} onClick={()=>open()}><Plus size={17}/> Add period</button>}/>
-    <HeroBanner label="Timetable studio" title="Make every" accent="period count." subtitle="Assign subjects, select teachers and organize your weekly learning schedule without overlapping class periods." badge="Sunday to Thursday · 5 scheduled periods"/>
     <div className="grid gap-3 sm:grid-cols-3"><MetricCard dark icon={CalendarDays} label="Scheduled periods" value={display.length} caption={`Class ${className} · Section ${section}`}/><MetricCard icon={Clock3} label="Learning days" value={days.filter(d=>display.some(r=>r.weekday===d.n)).length} caption="Days containing scheduled periods"/><MetricCard icon={UsersRound} label="Assigned teachers" value={new Set(display.map(r=>r.teacherId)).size} caption="Unique teacher assignments"/></div>
     <section className="overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-100 p-5 sm:p-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#84CC16]">WEEKLY PLANNER</p><h2 className="mt-1 text-lg font-extrabold">Your timetable</h2><p className="mt-1 text-[11px] text-zinc-400">Change class and section to view the schedule.</p></div><div className="flex flex-wrap gap-2"><select aria-label="Select class" className={`${inputClass} min-w-28`} value={className} onChange={e=>setClassName(e.target.value)}>{academics.classes.map(c=><option value={c.name} key={c.id}>Class {c.name}</option>)}</select><select aria-label="Select section" className={`${inputClass} min-w-28`} value={section} onChange={e=>setSection(e.target.value)}>{sections.map(s=><option key={s} value={s}>Section {s}</option>)}</select></div></div>
