@@ -1,8 +1,8 @@
 import { Bell, ChevronDown, LogOut, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { navigation } from './Sidebar';
+import { useAuth } from '../context/useAuth';
+import { navigation } from './adminNavigation';
 
 function formatDate() {
   return new Intl.DateTimeFormat('en-BD', {weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'Asia/Dhaka'}).format(new Date());
@@ -29,7 +29,10 @@ export default function Topbar({ onMenuClick, menuOpen = false, menuTriggerRef }
     document.addEventListener('keydown', closeOnEscape);
     return () => {document.removeEventListener('pointerdown', closeOnOutside);document.removeEventListener('keydown',closeOnEscape);};
   }, []);
-  useEffect(() => {setAccountOpen(false);setNotificationsOpen(false);}, [location.pathname]);
+  const [previousPath, setPreviousPath] = useState(location.pathname);
+  if (previousPath !== location.pathname) {
+    setPreviousPath(location.pathname); setAccountOpen(false); setNotificationsOpen(false);
+  }
 
   async function handleSignOut() { setLogoutBusy(true); setLogoutError(''); try { await signOut(); navigate('/login', {replace:true}); } catch (err) { setLogoutError(err.message); } finally { setLogoutBusy(false); } }
 

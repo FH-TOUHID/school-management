@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpenText, Check, CheckCircle2, ChevronRight, GraduationCap, Info, Layers3, Pencil, Plus, RotateCcw, Search, Settings2, Sparkles, Trash2, UsersRound, X } from 'lucide-react';
+import { BookOpenText, Check, CheckCircle2, ChevronRight, GraduationCap, Info, Layers3, Pencil, Plus, Search, Sparkles, Trash2, UsersRound, X } from 'lucide-react';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
-import { useAcademics } from '../context/AcademicsContext';
-import { useTeachers } from '../context/TeachersContext';
-import { useStudents } from '../context/StudentsContext';
+import { useAcademics } from '../context/useAcademics';
+import { useTeachers } from '../context/useTeachers';
+import { useStudents } from '../context/useStudents';
 import SectionDeleteDialog from '../components/academic/SectionDeleteDialog';
 
 function Metric({icon:Icon,label,value,sub,dark}){return <div className={`rounded-[21px] border px-5 py-5 ${dark?'border-[#18181B] bg-[#18181B] text-white':'border-[#E4E4E7] bg-white'}`}><div className="flex items-start justify-between gap-2"><span className={`text-[12px] font-medium ${dark?'text-zinc-300':'text-zinc-500'}`}>{label}</span><span className={`flex size-10 items-center justify-center rounded-xl ${dark?'bg-[#A3E635] text-[#18181B]':'bg-[#F7FEE7] text-[#4D7C0F]'}`}><Icon size={19}/></span></div><p className="mt-1 text-[30px] font-extrabold tracking-[-1px]">{value}</p><p className={`mt-2 text-[11px] ${dark?'text-[#C1ED88]':'text-zinc-400'}`}>{sub}</p></div>;}
 export default function AcademicsPage(){
-  const {academics,addClass,removeClass,addSection,removeSection,addSubject,editSubject,removeSubject,toggleClassSubject,setAcademicYear,busy}=useAcademics();
+  const {academics,addClass,removeClass,addSection,addSubject,editSubject,removeSubject,toggleClassSubject,setAcademicYear,busy}=useAcademics();
   const {teachers}=useTeachers(); const {students}=useStudents();
   const [tab,setTab]=useState('classes');const [selectedName,setSelectedName]=useState('9');const [query,setQuery]=useState('');const [modal,setModal]=useState(null);const [newValue,setNewValue]=useState('');const [errors,setErrors]=useState({});const [toast,setToast]=useState('');
   const [subjectForm,setSubjectForm]=useState({name:'',code:'',category:'Core'});

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GraduationCap, Info, Save, X } from 'lucide-react';
-import { useAcademics } from '../../context/AcademicsContext';
+import { useAcademics } from '../../context/useAcademics';
 import useDialogAccessibility from '../../hooks/useDialogAccessibility';
 
 const initial = {
@@ -63,7 +63,9 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
       });
       return;
     }
-    const { id: _id, academicYear: _year, ...fields } = form;
+    const fields = { ...form };
+    delete fields.id;
+    delete fields.academicYear;
     if(saving)return;setSaving(true);setSaveError('');try{const error=await onSave({ ...fields, name: form.name.trim(), roll: String(Number(form.roll)), email: form.email.trim(), phone: form.phone.trim() });if(error)setSaveError(error);}finally{setSaving(false);}
   }
   const input = (field, props = {}) => ({ ...props, value: form[field] || '', onChange: (event) => set(field, event.target.value), className: fieldClass, 'aria-invalid': Boolean(errors[field]) });

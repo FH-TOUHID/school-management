@@ -1,8 +1,8 @@
-import { createContext, useCallback, useContext, useMemo, useState, useEffect, useRef } from 'react';
-import { useAuth } from './AuthContext';
+import { useCallback, useMemo, useState, useEffect, useRef } from 'react';
+import { useAuth } from './useAuth';
 import { apiRequest } from '../services/authApi';
 
-const OperationsContext = createContext(null);
+import { OperationsContext } from './useOperations';
 
 const emptyAssessment = {revision:0, exams:[], marks:{}, notices:[], results:{}};
 
@@ -14,14 +14,19 @@ function Workspace({ children, user }) {
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const assessments=useRef(data), current=useRef(remote), locked=useRef(false), generation=useRef(0);
-  const load=useCallback(async()=>{
+  const fetchRecords=useCallback(async(signal)=>{
     if(!user||locked.current)return;
-    const ticket=++generation.current;setLoading(true);setError('');
-    try{const [next,academic]=await Promise.all([apiRequest('/api/operations'),apiRequest('/api/assessments')]);if(ticket===generation.current){current.current=next;setRemote(next);assessments.current=academic;setData(academic);}}
-    catch(e){if(ticket===generation.current)setError(e.message);}
-    finally{if(ticket===generation.current)setLoading(false);}
+    const ticket=++generation.current;
+    try{const [next,academic]=await Promise.all([apiRequest('/api/operations',{signal}),apiRequest('/api/assessments',{signal})]);if(!signal?.aborted&&ticket===generation.current){current.current=next;setRemote(next);assessments.current=academic;setData(academic);}}
+    catch(e){if(!signal?.aborted&&ticket===generation.current)setError(e.message);}
+    finally{if(!signal?.aborted&&ticket===generation.current)setLoading(false);}
   },[user]);
-  useEffect(()=>{load();return()=>{generation.current++;};},[load]);
+  useEffect(()=>{
+    const controller = new AbortController();
+    void Promise.resolve().then(()=>{if(!controller.signal.aborted)void fetchRecords(controller.signal);});
+    return ()=>controller.abort();
+  },[fetchRecords]);
+  const load=()=>{if(!user||locked.current)return;setLoading(true);setError('');void fetchRecords();};
   const save=useCallback(async(path,method,body)=>{
     if(!user||loading||error||locked.current)throw new Error('Records are unavailable or another save is in progress.');
     locked.current=true;setBusy(true);
@@ -53,8 +58,3 @@ function Workspace({ children, user }) {
   return <OperationsContext.Provider value={value}>{children}</OperationsContext.Provider>;
 }
 export function OperationsProvider({children}){const {user}=useAuth();const active=user&&!user.mustChangePassword?user:null;return <Workspace key={active?.id||'guest'} user={active}>{children}</Workspace>;}
-export function useOperations() {
-  const ctx=useContext(OperationsContext);
-  if (!ctx) throw new Error('useOperations requires OperationsProvider');
-  return ctx;
-}

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarCheck2, CheckCheck, ChevronDown, ClipboardCheck, Clock3, Save, Search, UserRoundX, UsersRound } from 'lucide-react';
-import { useAcademics } from '../context/AcademicsContext';
-import { useStudents } from '../context/StudentsContext';
-import { useOperations } from '../context/OperationsContext';
-import { dateDisplay, InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { CheckCheck, Clock3, Save, Search, UserRoundX, UsersRound } from 'lucide-react';
+import { useAcademics } from '../context/useAcademics';
+import { useStudents } from '../context/useStudents';
+import { useOperations } from '../context/useOperations';
+import { InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { dateDisplay } from '../components/operations/operationConstants';
 import { todayISO } from '../utils/schoolDates';
 import { inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
 
@@ -19,16 +20,16 @@ export default function AttendancePage() {
   const {academics}=useAcademics();
   const {students}=useStudents();
   const {attendance,saveAttendance,operationsBusy}=useOperations();
-  const [className,setClassName]=useState(academics.classes[0]?.name||'1');
-  const [section,setSection]=useState('A');
+  const [requestedClass,setClassName]=useState(academics.classes[0]?.name||'1');
+  const [requestedSection,setSection]=useState('A');
   const [date,setDate]=useState(todayISO());
   const [query,setQuery]=useState('');
   const [draft,setDraft]=useState({});
   const [toast,setToast]=useState('');
   const [tab,setTab]=useState('mark');
-  useEffect(()=>{if(!academics.classes.some(c=>c.name===className))setClassName(academics.classes[0]?.name||'');},[academics.classes,className]);
-  const sections=academics.classes.find(c=>c.name===className)?.sections||[];
-  useEffect(()=>{if(!sections.includes(section))setSection(sections[0]||'');},[className,section,academics.classes]);
+  const className = useMemo(()=>academics.classes.some(c=>c.name===requestedClass) ? requestedClass : (academics.classes[0]?.name || ''),[academics.classes,requestedClass]);
+  const sections=useMemo(()=>academics.classes.find(c=>c.name===className)?.sections||[],[academics.classes,className]);
+  const section = useMemo(()=>sections.includes(requestedSection) ? requestedSection : (sections[0] || ''),[sections,requestedSection]);
   const roster=useMemo(()=>students.filter(s=>s.status==='Active'&&s.academicYear===academics.activeYear&&s.className===className&&s.section===section).sort((a,b)=>Number(a.roll)-Number(b.roll)),[students,className,section,academics.activeYear]);
   const saved=useMemo(()=>Object.fromEntries(attendance.filter(r=>r.date===date&&r.className===className&&r.section===section).map(r=>[r.studentId,r.status])),[attendance,date,className,section]);
   // Unsaved changes are scoped per day + class + section; switching roster never carries stale statuses.

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 // Shared accessibility behavior for every overlay. Nested dialogs remain safe:
 // only the top dialog captures Escape/Tab and scroll locks are reference-counted.
@@ -14,7 +14,7 @@ const FOCUSABLE = [
 export default function useDialogAccessibility(onClose) {
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useLayoutEffect(() => { onCloseRef.current = onClose; }, [onClose]);
 
   useEffect(() => {
     const dialog = dialogRef.current;

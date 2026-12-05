@@ -14,11 +14,6 @@ import (
 	"example.com/school-management/backend/internal/storage"
 )
 
-type DemoNote struct {
-	ID      string `json:"id"`
-	Message string `json:"message"`
-}
-
 func main() {
 	dataDir := envOr("DATA_DIR", "data")
 	addr := envOr("ADDR", "localhost:8080")
@@ -53,14 +48,6 @@ func main() {
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
 		respond(w, 200, map[string]string{"status": "success", "message": "Go backend connected!", "storage": "json files ready", "auth": "ready"})
 	})
-	mux.HandleFunc("GET /api/demo-notes", func(w http.ResponseWriter, r *http.Request) {
-		var notes []DemoNote
-		if err := store.Read("demo_notes", &notes); err != nil {
-			http.Error(w, "Read failed", 500)
-			return
-		}
-		respond(w, 200, notes)
-	})
 	mux.HandleFunc("POST /api/auth/login", httpAuth.Login)
 	mux.HandleFunc("GET /api/auth/me", httpAuth.Me)
 	mux.HandleFunc("POST /api/auth/logout", httpAuth.Logout)
@@ -90,36 +77,4 @@ func respond(w http.ResponseWriter, code int, v any) {
 	w.Header().Set("Cache-Control", "no-store")
 	w.WriteHeader(code)
 	_ = json.NewEncoder(w).Encode(v)
-}
-func corsMiddleware(next http.Handler, allowedOrigin string) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		origin := r.Header.Get("Origin")
-		w.Header().Add("Vary", "Origin")
-		if origin == allowedOrigin {
-			w.Header().Set("Access-Control-Allow-Origin", allowedOrigin)
-			w.Header().Set("Access-Control-Allow-Credentials", "true")
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
-			w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-Requested-With")
-		}
-		if r.Method == http.MethodOptions {
-			if origin != allowedOrigin {
-				http.Error(w, "Origin not allowed", 403)
-				return
-			}
-			w.WriteHeader(204)
-			return
-		}
-		// SameSite + a custom header and Origin checking protect cookie-based JSON writes.
-		if r.Method != http.MethodGet && r.Method != http.MethodHead {
-			if origin != "" && origin != allowedOrigin {
-				http.Error(w, "Origin not allowed", 403)
-				return
-			}
-			if r.Header.Get("X-Requested-With") != "XMLHttpRequest" {
-				http.Error(w, "Missing X-Requested-With header", 403)
-				return
-			}
-		}
-		next.ServeHTTP(w, r)
-	})
 }

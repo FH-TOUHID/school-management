@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CalendarCheck2, CalendarDays, CheckCheck, ClipboardList, Clock3, GraduationCap, Megaphone, Save, Sparkles, UserRound, UsersRound } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { useSchool } from '../../context/SchoolContext';
-import { useTeachers } from '../../context/TeachersContext';
-import { useStudents } from '../../context/StudentsContext';
-import { useAcademics } from '../../context/AcademicsContext';
-import { useOperations } from '../../context/OperationsContext';
+import { ArrowRight, BookOpen, CalendarCheck2, CheckCheck, ClipboardList, Save, Sparkles, UsersRound } from 'lucide-react';
+import { useAuth } from '../../context/useAuth';
+import { useSchool } from '../../context/useSchool';
+import { useTeachers } from '../../context/useTeachers';
+import { useStudents } from '../../context/useStudents';
+import { useAcademics } from '../../context/useAcademics';
+import { useOperations } from '../../context/useOperations';
 import { todayISO } from '../../utils/schoolDates';
 import { InfoNotice, EmptyState, MetricCard, PageHeading, Toast } from '../../components/operations/OperationsUI';
 import { allowedTeacherExams, shortDate, subjectName, teacherSections, visibleNotices, WEEKDAYS, SLOTS } from '../../utils/portalData';
@@ -50,7 +50,8 @@ export default function TeacherPortal({view='dashboard'}) {
   function recordAttendance(studentId,status){if(operationsBusy)return;setAttendanceDraft(d=>({...d,[scope]:{...d[scope],[studentId]:status}}));}
   async function submitAttendance(){if(!classRoster.length||classRoster.some(s=>!attendanceValues[s.id])){setToast('Mark every student before saving attendance.');return;}try{await saveAttendance(date,classRoster.map(s=>({studentId:s.id,status:attendanceValues[s.id]})),chosenSection.className,chosenSection.section);setAttendanceDraft(d=>({...d,[scope]:{}}));setToast('Attendance saved for '+shortDate(date));}catch(e){setToast(e.message);}}
   async function submitMarks(){if(!selectedExam||selectedExam.published||!selectedSubject)return;const update=Object.fromEntries(examRoster.filter(s=>marksDraft[markScope]?.[s.id]!==undefined).map(s=>[`${s.id}|${selectedSubject}`,marksDraft[markScope][s.id]]));if(!Object.keys(update).length){setToast('Enter or change marks before saving.');return;}try{await saveMarks(selectedExam.id,update);setMarksDraft(d=>({...d,[markScope]:{}}));setToast('Marks saved for '+subjectName(selectedExam.subjects,selectedSubject));}catch(e){setToast(e.message);}}
-  useEffect(()=>{setToast('');},[view]);
+  const [previousView, setPreviousView] = useState(view);
+  if (previousView !== view) { setPreviousView(view); setToast(''); }
   if(!teacher)return <div className={card}><EmptyState title="Teacher record not linked" description="Your school login is active. Your teacher profile and assignments will be linked by the admin from Accounts."/></div>;
   return <div className="animate-enter space-y-6 sm:space-y-7">
     <InfoNotice>School records are saved on the server. Refresh to see updates from other users.</InfoNotice><PageHeading eyebrow="TEACHER PORTAL" title={({dashboard:'Teaching dashboard',classes:'My classes',attendance:'Take attendance',marks:'Marks entry',routine:'My class routine',notices:'School notices',profile:'My profile'})[view]} subtitle="A focused workspace for the classes and subjects assigned to you."/>

@@ -1,16 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import useDialogAccessibility from '../hooks/useDialogAccessibility';
-import {
-  BookOpenText, CalendarDays,
-  Check, ChevronDown, ChevronLeft, ChevronRight, CircleUserRound,
-  GraduationCap, Info, Mail, Pencil, Phone, Plus,
-  RotateCcw, Search, SlidersHorizontal, Trash2, UserCheck, UserRoundX,
-  UsersRound, X,
-} from 'lucide-react';
+import { BookOpenText, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleUserRound, GraduationCap, Info, Mail, Pencil, Phone, Plus, Search, SlidersHorizontal, Trash2, UserCheck, UserRoundX, UsersRound, X } from 'lucide-react';
 import StudentFormModal from '../components/students/StudentFormModal';
-import { useStudents } from '../context/StudentsContext';
-import { useAcademics } from '../context/AcademicsContext';
+import { useStudents } from '../context/useStudents';
+import { useAcademics } from '../context/useAcademics';
 
 const PAGE_SIZE = 7;
 const tones = ['bg-violet-100 text-violet-700', 'bg-orange-100 text-orange-700', 'bg-[#E9F8F0] text-emerald-700', 'bg-blue-100 text-blue-700', 'bg-rose-100 text-rose-700'];

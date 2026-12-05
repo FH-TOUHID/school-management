@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { getHomeRoute } from '../auth/routes';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 function Brand({ dark = false }) {
   return (

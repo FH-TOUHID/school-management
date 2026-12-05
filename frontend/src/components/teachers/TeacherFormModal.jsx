@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { BookOpenText, Plus, Save, Trash2, UserRoundPlus } from 'lucide-react';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../shared/ModalShell';
-import { useAcademics } from '../../context/AcademicsContext';
+import { useAcademics } from '../../context/useAcademics';
 
 const today = new Date().toISOString().slice(0,10);
-const blankAssignment = { className:'6',section:'A',subjectId:'SUB-03' };
 const blank = {name:'',designation:'Assistant Teacher',gender:'',phone:'',email:'',qualification:'',joiningDate:today,status:'Active',assignments:[]};
 const newBlank = () => structuredClone(blank);
 
@@ -36,7 +35,8 @@ export default function TeacherFormModal({teacher,onClose,onSave,teachers}) {
       requestAnimationFrame(()=>document.querySelector('[role=dialog] [aria-invalid=true]')?.focus());
       return;
     }
-    const {id:_id,...rest}=form;
+    const rest = { ...form };
+    delete rest.id;
     if(saving)return;setSaving(true);setSaveError('');try{const error=await onSave({...rest,name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),assignments:form.assignments});if(error)setSaveError(error);}finally{setSaving(false);}
   }
   const field=(name,props={})=>({...props,value:form[name],onChange:e=>change(name,e.target.value),className:inputClass,'aria-invalid':!!errors[name]});

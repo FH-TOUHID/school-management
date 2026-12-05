@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BookOpen, CalendarCheck2, CalendarDays, GraduationCap, Megaphone, Sparkles, UserRound } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { useSchool } from '../../context/SchoolContext';
-import { useStudents } from '../../context/StudentsContext';
-import { useAcademics } from '../../context/AcademicsContext';
-import { useOperations } from '../../context/OperationsContext';
+import { ArrowRight, Award, BookOpen, CalendarCheck2, CalendarDays, GraduationCap, Sparkles } from 'lucide-react';
+import { useAuth } from '../../context/useAuth';
+import { useSchool } from '../../context/useSchool';
+import { useStudents } from '../../context/useStudents';
+import { useAcademics } from '../../context/useAcademics';
+import { useOperations } from '../../context/useOperations';
 import { InfoNotice, EmptyState, MetricCard, PageHeading } from '../../components/operations/OperationsUI';
 import { shortDate, studentResults, subjectName, visibleNotices, WEEKDAYS, SLOTS } from '../../utils/portalData';
 

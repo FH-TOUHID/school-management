@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { authApi } from '../services/authApi';
 
-const AuthContext = createContext(null);
+import { AuthContext } from './useAuth';
 function normalizeUser(user) {
   if (!user || !['admin', 'teacher', 'student'].includes(user.role)) throw new Error('Invalid account response');
   return { ...user, email: user.loginId, initials: (user.name || '').trim().split(/\s+/).slice(0, 2).map(word => word[0]?.toUpperCase()).join('') || 'U' };
@@ -35,9 +35,4 @@ export function AuthProvider({ children }) {
     return result;
   }
   return <AuthContext.Provider value={{ user, loading, signIn, signOut, changePassword, login: signIn, logout: signOut }}>{children}</AuthContext.Provider>;
-}
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error('useAuth must be used inside AuthProvider');
-  return context;
 }

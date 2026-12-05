@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarDays, Clock3, Pencil, Plus, RotateCcw, Trash2, UsersRound } from 'lucide-react';
-import { useAcademics } from '../context/AcademicsContext';
-import { useTeachers } from '../context/TeachersContext';
-import { useOperations } from '../context/OperationsContext';
-import { days, InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, periods, Toast } from '../components/operations/OperationsUI';
+import { CalendarDays, Clock3, Pencil, Plus, Trash2, UsersRound } from 'lucide-react';
+import { useAcademics } from '../context/useAcademics';
+import { useTeachers } from '../context/useTeachers';
+import { useOperations } from '../context/useOperations';
+import { InfoNotice, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { days, periods } from '../components/operations/operationConstants';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
 
 const empty = { weekday:0,period:1,subjectId:'',teacherId:'',room:'' };
@@ -11,16 +12,16 @@ export default function RoutinePage() {
   const {academics}=useAcademics();
   const {teachers}=useTeachers();
   const {routine,saveRoutine,deleteRoutine,operationsBusy}=useOperations();
-  const [className,setClassName]=useState(academics.classes[0]?.name||'');
-  const [section,setSection]=useState('A');
+  const [requestedClass,setClassName]=useState(academics.classes[0]?.name||'');
+  const [requestedSection,setSection]=useState('A');
   const [weekday,setWeekday]=useState(1);
   const [modal,setModal]=useState(null);
   const [form,setForm]=useState(empty);
   const [error,setError]=useState('');
   const [toast,setToast]=useState('');
-  useEffect(()=>{if(!academics.classes.some(c=>c.name===className))setClassName(academics.classes[0]?.name||'');},[academics.classes,className]);
-  const sections=academics.classes.find(c=>c.name===className)?.sections||[];
-  useEffect(()=>{if(!sections.includes(section))setSection(sections[0]||'');},[sections.join('|'),section]);
+  const className = useMemo(()=>academics.classes.some(c=>c.name===requestedClass) ? requestedClass : (academics.classes[0]?.name || ''),[academics.classes,requestedClass]);
+  const sections=useMemo(()=>academics.classes.find(c=>c.name===className)?.sections||[],[academics.classes,className]);
+  const section = useMemo(()=>sections.includes(requestedSection) ? requestedSection : (sections[0] || ''),[sections,requestedSection]);
   const offeredIds=academics.classSubjects[className]||[];
   const subjects=academics.subjects.filter(s=>offeredIds.includes(s.id));
   const availableTeachers=teachers.filter(t=>t.status==='Active'&&t.assignments.some(a=>a.className===className&&a.section===section&&a.subjectId===form.subjectId));

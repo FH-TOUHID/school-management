@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpenText, Check, ChevronLeft, ChevronRight, CircleUserRound, GraduationCap, Info, Mail, Pencil, Phone, Plus, RotateCcw, Search, SlidersHorizontal, Trash2, UserRoundCheck, UsersRound, X } from 'lucide-react';
+import { BookOpenText, Check, ChevronLeft, ChevronRight, CircleUserRound, GraduationCap, Info, Mail, Pencil, Phone, Plus, Search, SlidersHorizontal, Trash2, UserRoundCheck, UsersRound, X } from 'lucide-react';
 import ModalShell, { primaryButton, secondaryButton, inputClass } from '../components/shared/ModalShell';
 import TeacherFormModal from '../components/teachers/TeacherFormModal';
-import { useAcademics } from '../context/AcademicsContext';
-import { useTeachers } from '../context/TeachersContext';
+import { useAcademics } from '../context/useAcademics';
+import { useTeachers } from '../context/useTeachers';
 
 const PAGE_SIZE=7;
 const colors=['bg-[#EDE9FE] text-violet-700','bg-[#FFEDD5] text-orange-700','bg-[#DBEAFE] text-blue-700','bg-[#FCE7F3] text-pink-700','bg-[#DCFCE7] text-emerald-700'];

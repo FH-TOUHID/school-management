@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useRealAuth } from "../context/RealAuthContext";
+import { useRealAuth } from '../context/useRealAuth';
 
 export default function RealChangePasswordPage() {
   const [currentPassword, setCurrentPassword] = useState("");

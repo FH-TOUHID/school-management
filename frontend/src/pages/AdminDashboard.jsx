@@ -5,17 +5,17 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useOperations } from '../context/OperationsContext';
+import { useOperations } from '../context/useOperations';
 import { todayISO, offsetISO } from '../utils/schoolDates';
-import { periods } from '../components/operations/OperationsUI';
+import { periods } from '../components/operations/operationConstants';
 const statistics = [
   {label:'Total students', icon:'students'},
   {label:'Teachers', icon:'teachers'},
   {label:'Attendance today', icon:'attendance'},
   {label:'Active sections', icon:'classes'},
 ];
-import { useStudents } from '../context/StudentsContext';
-import { useSchool } from '../context/SchoolContext';
+import { useStudents } from '../context/useStudents';
+import { useSchool } from '../context/useSchool';
 
 const statIcons = { students: GraduationCap, teachers: UsersRound, attendance: CalendarCheck2, classes: Layers3 };
 const avatarTones = {

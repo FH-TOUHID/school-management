@@ -1,10 +1,8 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { useAuth } from './AuthContext';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useAuth } from './useAuth';
 import { apiRequest } from '../services/authApi';
-const SchoolContext = createContext(null);
+import { SchoolContext } from './useSchool';
 const empty = () => ({revision:0, academics:{activeYear:'',years:[],classes:[],subjects:[],classSubjects:{}}, students:[], teachers:[], links:{}});
-const uid = prefix => `${prefix}-${crypto.randomUUID()}`;
-export { uid };
 function Workspace({children,user}) {
   const {signOut}=useAuth();
   const [data,setData]=useState(empty);
@@ -12,13 +10,18 @@ function Workspace({children,user}) {
   const [error,setError]=useState('');
   const [busy,setBusy]=useState(false);
   const current=useRef(data), locked=useRef(false), live=useRef(true);
-  const load=async()=>{
-    setLoading(true);setError('');
-    try {const next=await apiRequest('/api/school'); if(live.current){current.current=next;setData(next);}}
-    catch(e){if(live.current)setError(e.message);}
-    finally{if(live.current)setLoading(false);}
-  };
-  useEffect(()=>{live.current=true;if(user)load();return()=>{live.current=false;};},[]); // keyed by login identity
+  const fetchRecords=useCallback(async(signal)=>{
+    try {const next=await apiRequest('/api/school',{signal}); if(!signal?.aborted&&live.current){current.current=next;setData(next);}}
+    catch(e){if(!signal?.aborted&&live.current)setError(e.message);}
+    finally{if(!signal?.aborted&&live.current)setLoading(false);}
+  },[]);
+  useEffect(()=>{
+    live.current=true;
+    const controller=new AbortController();
+    if(user)void Promise.resolve().then(()=>{if(!controller.signal.aborted)void fetchRecords(controller.signal);});
+    return()=>{controller.abort();live.current=false;};
+  },[user,fetchRecords]);
+  const load=()=>{setLoading(true);setError('');void fetchRecords();};
   async function mutate(change){
     if(!user||user.role!=='admin')throw new Error('Only administrators can change school records.');
     if(locked.current)throw new Error('A save is already in progress.');
@@ -31,4 +34,3 @@ function Workspace({children,user}) {
   return <SchoolContext.Provider value={{...data,mutate,busy,linkedProfileId:data.links[user?.id]||null}}>{children}</SchoolContext.Provider>;
 }
 export function SchoolProvider({children}){const {user}=useAuth();const active=user&&!user.mustChangePassword?user:null;return <Workspace key={active?.id||'guest'} user={active}>{children}</Workspace>;}
-export function useSchool(){const c=useContext(SchoolContext);if(!c)throw new Error('SchoolProvider missing');return c;}

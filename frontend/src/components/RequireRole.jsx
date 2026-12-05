@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { getHomeRoute } from '../auth/routes';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 
 export default function RequireRole({ role, allowPasswordChange = false }) {
   const { user, loading } = useAuth();

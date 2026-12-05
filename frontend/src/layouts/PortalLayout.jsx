@@ -1,8 +1,8 @@
-import { useSchool } from '../context/SchoolContext';
+import { useSchool } from '../context/useSchool';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, BookOpen, CalendarCheck2, CalendarDays, ChevronRight, ClipboardList, GraduationCap, LayoutDashboard, LogOut, Megaphone, Menu, School, UserRound, UsersRound, X } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { Bell, CalendarCheck2, CalendarDays, ChevronRight, ClipboardList, GraduationCap, LayoutDashboard, LogOut, Megaphone, Menu, School, UserRound, UsersRound, X } from 'lucide-react';
+import { useAuth } from '../context/useAuth';
 
 const menus = {
   teacher: [
@@ -39,7 +39,9 @@ export default function PortalLayout() {
   const menuCloseRef=useRef(null);
   const wasOpenRef=useRef(false);
   const current=menus[role].find(m=>location.pathname.endsWith('/'+m.key));
-  useEffect(()=>{setOpen(false);setNotificationOpen(false);window.scrollTo(0,0);document.title=`${current?.title||'Dashboard'} · EduSphere`;},[location.pathname,current?.title]);
+  const [previousPath, setPreviousPath] = useState(location.pathname);
+  if (previousPath !== location.pathname) { setPreviousPath(location.pathname); setOpen(false); setNotificationOpen(false); }
+  useEffect(()=>{window.scrollTo(0,0);document.title=`${current?.title||'Dashboard'} · EduSphere`;},[location.pathname,current?.title]);
   useEffect(()=>{
     const onKey=e=>{if(e.key==='Escape'){setOpen(false);setNotificationOpen(false);}};
     const onPointer=e=>{if(!notificationRef.current?.contains(e.target))setNotificationOpen(false);};

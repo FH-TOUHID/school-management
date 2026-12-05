@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
 import { AlertTriangle, ArrowRight, Trash2, UsersRound, GraduationCap } from 'lucide-react';
 import ModalShell, { inputClass, secondaryButton } from '../shared/ModalShell';
-import { useAcademics } from '../../context/AcademicsContext';
-import { useStudents } from '../../context/StudentsContext';
-import { useTeachers } from '../../context/TeachersContext';
-import { planStudentMoves, planTeacherMoves } from '../../utils/sectionTransfer';
+import { useAcademics } from '../../context/useAcademics';
+import { useStudents } from '../../context/useStudents';
+import { useTeachers } from '../../context/useTeachers';
+import { planStudentMoves } from '../../utils/sectionTransfer';
 
 /** Safe section removal: empty sections can be deleted directly; sections
  * with records require a destination for the students and teacher assignments. */
 export default function SectionDeleteDialog({ className, section, onClose, onSuccess }) {
   const { academics, removeSection } = useAcademics();
-  const { students, editStudent } = useStudents();
-  const { teachers, editTeacher } = useTeachers();
+  const { students } = useStudents();
+  const { teachers } = useTeachers();
   const [target, setTarget] = useState('');
   const [error,setError]=useState(''); const [busy,setBusy]=useState(false);
 
@@ -28,10 +28,6 @@ export default function SectionDeleteDialog({ className, section, onClose, onSuc
   const studentMoves = useMemo(
     () => planStudentMoves(students, className, section, target),
     [students, className, section, target]
-  );
-  const teacherMoves = useMemo(
-    () => planTeacherMoves(teachers, className, section, target),
-    [teachers, className, section, target]
   );
   const changedRolls = studentMoves.filter(move => move.roll !== move.previousRoll);
   const canRemove = Boolean(currentClass) && !lastSection && (!isUsed || validTarget);

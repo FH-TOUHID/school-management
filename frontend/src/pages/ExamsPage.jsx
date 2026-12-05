@@ -1,20 +1,13 @@
+import { previewGrade } from '../utils/previewGrade';
 import { useEffect, useMemo, useState } from 'react';
-import { Award, BookCheck, BookOpenText, CheckCircle2, ClipboardList, Eye, FileCheck2, LockKeyhole, Plus, RotateCcw, Save, Trash2, UnlockKeyhole } from 'lucide-react';
-import { useAcademics } from '../context/AcademicsContext';
-import { useOperations } from '../context/OperationsContext';
-import { dateDisplay, InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { Award, BookCheck, BookOpenText, CheckCircle2, ClipboardList, FileCheck2, LockKeyhole, Plus, Save, Trash2, UnlockKeyhole } from 'lucide-react';
+import { useAcademics } from '../context/useAcademics';
+import { useOperations } from '../context/useOperations';
+import { InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, Toast } from '../components/operations/OperationsUI';
+import { dateDisplay } from '../components/operations/operationConstants';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
 
 // Current grade preview; the Go server calculates authoritative results.
-export function previewGrade(mark) {
-  if (mark>=80) return {letter:'A+',point:5};
-  if (mark>=70) return {letter:'A',point:4};
-  if (mark>=60) return {letter:'A-',point:3.5};
-  if (mark>=50) return {letter:'B',point:3};
-  if (mark>=40) return {letter:'C',point:2};
-  if (mark>=33) return {letter:'D',point:1};
-  return {letter:'F',point:0};
-}
 const initialExam = {name:'',className:'',section:''};
 export default function ExamsPage() {
   const {academics}=useAcademics();

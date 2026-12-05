@@ -1,23 +1,9 @@
-import { useSchool } from '../context/SchoolContext';
-import {
-  BookOpenText, CalendarCheck2, CalendarDays, ChevronRight, CircleHelp,
-  ClipboardList, GraduationCap, LayoutDashboard, Megaphone,
-  School, UsersRound, X, ShieldCheck,
-} from 'lucide-react';
+import { navigation } from './adminNavigation';
+import { useSchool } from '../context/useSchool';
+import { ChevronRight, CircleHelp, School, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 
-export const navigation = [
-  { label: 'Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
-  { label: 'Students', to: '/admin/students', icon: GraduationCap },
-  { label: 'Accounts', to: '/admin/accounts', icon: ShieldCheck },
-  { label: 'Teachers', to: '/admin/teachers', icon: UsersRound },
-  { label: 'Classes & subjects', to: '/admin/academics', icon: BookOpenText },
-  { label: 'Attendance', to: '/admin/attendance', icon: CalendarCheck2 },
-  { label: 'Class routine', to: '/admin/routine', icon: CalendarDays },
-  { label: 'Exams & results', to: '/admin/exams', icon: ClipboardList },
-  { label: 'Notices', to: '/admin/notices', icon: Megaphone },
-];
 
 const secondaryNavigation = [
   { label: 'Help & support', to: '/admin/help', icon: CircleHelp },

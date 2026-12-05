@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { authApi } from "../services/authApi";
-import { useSchool } from "../context/SchoolContext";
+import { useSchool } from '../context/useSchool';
 
 // This is an isolated UI component. Mount it on an admin-only route.
 // Student/Teacher profile linking is part of Phase 3 Checkpoint 3.
@@ -8,7 +8,12 @@ export default function AdminCreateAccountPanel() {
   const {students,teachers,links,mutate,busy:linkBusy}=useSchool();
   const [accounts,setAccounts]=useState([]), [accountId,setAccountId]=useState(''), [profileId,setProfileId]=useState(''), [linkMessage,setLinkMessage]=useState('');
   const refreshAccounts=async()=>{try{const r=await authApi.listAccounts();setAccounts(r.users.filter(u=>u.role!=='admin'));}catch(e){setLinkMessage(e.message);}};
-  useEffect(()=>{refreshAccounts();},[]);
+  useEffect(()=>{
+    let active = true;
+    authApi.listAccounts().then(r=>{if(active)setAccounts(r.users.filter(u=>u.role!=='admin'));})
+      .catch(e=>{if(active)setLinkMessage(e.message);});
+    return ()=>{active=false;};
+  },[]);
   const account=accounts.find(a=>a.id===accountId);
   const profiles=(account?.role==='teacher'?teachers:students).filter(p=>!Object.entries(links).some(([id,pid])=>pid===p.id&&id!==accountId));
   async function saveLink(e){e.preventDefault();setLinkMessage('');try{await mutate(s=>{if(profileId)s.links[accountId]=profileId;else delete s.links[accountId];});setLinkMessage(profileId?'Profile linked successfully.':'Profile unlinked.');}catch(e){setLinkMessage(e.message);}}
