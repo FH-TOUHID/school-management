@@ -3,7 +3,7 @@ import { CalendarDays, Clock3, Pencil, Plus, RotateCcw, Trash2, UsersRound } fro
 import { useAcademics } from '../context/AcademicsContext';
 import { useTeachers } from '../context/TeachersContext';
 import { useOperations } from '../context/OperationsContext';
-import { days, DemoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, periods, Toast } from '../components/operations/OperationsUI';
+import { days, InfoNotice, EmptyState, HeroBanner, MetricCard, PageHeading, periods, Toast } from '../components/operations/OperationsUI';
 import ModalShell, { Field, inputClass, primaryButton, secondaryButton } from '../components/shared/ModalShell';
 
 const empty = { weekday:0,period:1,subjectId:'',teacherId:'',room:'' };
@@ -46,7 +46,7 @@ export default function RoutinePage() {
     <div className="grid gap-3 sm:grid-cols-3"><MetricCard dark icon={CalendarDays} label="Scheduled periods" value={display.length} caption={`Class ${className} · Section ${section}`}/><MetricCard icon={Clock3} label="Learning days" value={days.filter(d=>display.some(r=>r.weekday===d.n)).length} caption="Days containing scheduled periods"/><MetricCard icon={UsersRound} label="Assigned teachers" value={new Set(display.map(r=>r.teacherId)).size} caption="Unique teacher assignments"/></div>
     <section className="overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-100 p-5 sm:p-6"><div><p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#84CC16]">WEEKLY PLANNER</p><h2 className="mt-1 text-lg font-extrabold">Your timetable</h2><p className="mt-1 text-[11px] text-zinc-400">Change class and section to view the schedule.</p></div><div className="flex flex-wrap gap-2"><select aria-label="Select class" className={`${inputClass} min-w-28`} value={className} onChange={e=>setClassName(e.target.value)}>{academics.classes.map(c=><option value={c.name} key={c.id}>Class {c.name}</option>)}</select><select aria-label="Select section" className={`${inputClass} min-w-28`} value={section} onChange={e=>setSection(e.target.value)}>{sections.map(s=><option key={s} value={s}>Section {s}</option>)}</select></div></div>
-      <div className="px-5 pt-5 sm:px-6"><DemoNotice>Routine is saved to Go JSON storage. Class, teacher and room conflicts are checked by the backend.</DemoNotice></div>
+      <div className="px-5 pt-5 sm:px-6"><InfoNotice>Routine is saved to Go JSON storage. Class, teacher and room conflicts are checked by the backend.</InfoNotice></div>
       <div className="flex gap-2 overflow-x-auto px-5 pb-3 pt-5 sm:px-6">{days.map(d=><button key={d.n} onClick={()=>setWeekday(d.n)} className={`min-w-[74px] rounded-xl border px-4 py-2.5 text-xs font-bold transition ${weekday===d.n?'border-[#A3E635] bg-[#A3E635] text-zinc-900':'border-zinc-200 bg-white text-zinc-500 hover:border-lime-400'}`}>{d.label}</button>)}</div>
       <div className="grid gap-3 p-5 sm:grid-cols-2 sm:p-6 xl:grid-cols-3">{periods.map(p=>{
         const entry=visible.find(r=>r.period===p.id);

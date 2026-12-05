@@ -23,41 +23,15 @@ function Brand({ dark = false }) {
 }
 
 function HeroPreview() {
-  return (
-    <div className="relative mx-auto mt-12 max-w-[550px] rounded-[28px] border border-white/10 bg-[#242428]/95 p-4 shadow-[0_35px_90px_rgba(0,0,0,0.34)] sm:mt-16 sm:p-5" aria-hidden="true">
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-[#A3E635] text-[#18181B]"><GraduationCap size={17}/></span>
-          <div><p className="text-xs font-bold text-white">School overview</p><p className="mt-0.5 text-[10px] text-zinc-500">Academic session 2026</p></div>
-        </div>
-        <span className="rounded-full bg-[#A3E635]/12 px-2.5 py-1 text-[10px] font-bold text-[#BEF264]">● Sample preview</span>
-      </div>
-      <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
-        {[
-          { icon: UsersRound, label: 'Students', value: '1,250', color: 'text-[#A3E635]' },
-          { icon: GraduationCap, label: 'Teachers', value: '48', color: 'text-white' },
-          { icon: CalendarCheck2, label: 'Attendance', value: '94%', color: 'text-white' },
-        ].map((metric) => {
-          const Icon = metric.icon;
-          return <div key={metric.label} className="rounded-2xl border border-white/5 bg-[#303035] p-3 sm:p-4">
-            <Icon size={16} className="text-zinc-400"/>
-            <p className={`mt-3 text-[20px] font-extrabold tracking-[-0.5px] sm:text-2xl ${metric.color}`}>{metric.value}</p>
-            <p className="mt-1 text-[10px] text-zinc-400">{metric.label}</p>
-          </div>;
-        })}
-      </div>
-      <div className="mt-3 rounded-2xl bg-[#303035] p-4">
-        <div className="flex items-center justify-between"><p className="text-xs font-semibold text-white">Weekly attendance</p><span className="text-[10px] text-zinc-400">Sun–Thu</span></div>
-        <div className="mt-4 flex h-[94px] items-end justify-between gap-3">
-          {[52, 70, 61, 83, 96].map((v, i) => <div key={i} className="flex flex-1 flex-col items-center gap-2"><div className="flex h-[75px] w-full items-end rounded-t-lg bg-white/5"><div className={`w-full rounded-t-lg ${i === 4 ? 'bg-[#A3E635]' : 'bg-[#707C50]'}`} style={{height:`${v}%`}}/></div><span className="text-[9px] font-medium text-zinc-500">{['S','M','T','W','T'][i]}</span></div>)}
-        </div>
-      </div>
-      <div className="absolute -bottom-6 -right-2 flex items-center gap-2 rounded-2xl border border-[#D9F99D]/30 bg-[#A3E635] px-4 py-3 text-[#18181B] shadow-xl shadow-black/20 sm:-right-6">
-        <span className="flex size-8 items-center justify-center rounded-xl bg-[#18181B]/10"><Check size={17}/></span>
-        <span><strong className="block text-[11px]">All in one place</strong><small className="text-[10px]">A smarter school day</small></span>
-      </div>
-    </div>
-  );
+  const features = [
+    {icon:UsersRound, title:'School directory', text:'Student and teacher profiles'},
+    {icon:CalendarCheck2, title:'Daily attendance', text:'Class-wise records'},
+    {icon:GraduationCap, title:'Exam results', text:'Published academic progress'},
+  ];
+  return <div className="relative mx-auto mt-10 max-w-[550px] rounded-[28px] border border-white/10 bg-[#242428]/95 p-5 shadow-[0_35px_90px_rgba(0,0,0,0.34)]">
+    <div className="flex items-center gap-3 border-b border-white/10 pb-4"><span className="flex size-10 items-center justify-center rounded-xl bg-[#A3E635] text-[#18181B]"><School size={21}/></span><div><p className="text-sm font-bold text-white">Your school workspace</p><p className="mt-1 text-xs text-zinc-400">Everything in one place</p></div></div>
+    <div className="mt-4 space-y-3">{features.map(({icon:Icon,title,text})=><div key={title} className="flex items-center gap-3 rounded-xl bg-[#303035] p-3.5"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-[#A3E635]"><Icon size={20}/></span><div className="min-w-0 flex-1"><p className="text-sm font-bold text-white">{title}</p><p className="mt-1 text-xs text-zinc-400">{text}</p></div><Check size={17} className="shrink-0 text-[#A3E635]"/></div>)}</div>
+  </div>;
 }
 
 export default function LoginPage() {
@@ -118,7 +92,7 @@ export default function LoginPage() {
         <div className="absolute left-5 top-5 lg:hidden"><Brand dark/></div>
         <div className="w-full max-w-[445px] pt-16 lg:pt-0">
           <div className="mb-8 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-[11px] font-semibold text-zinc-600"><span className="size-2 rounded-full bg-[#84CC16]"/> Academic session 2026</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-[11px] font-semibold text-zinc-600"><span className="size-2 rounded-full bg-[#84CC16]"/> School-managed access</span>
             <span className="hidden text-[11px] font-semibold text-zinc-500 sm:block">Single school platform</span>
           </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.23em] text-[#65A30D]">Welcome to EduSphere</p>

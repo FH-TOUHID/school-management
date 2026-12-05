@@ -1,27 +1,33 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { getHomeRoute } from './auth/routes';
 import RequireRole from './components/RequireRole';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import DashboardLayout from './layouts/DashboardLayout';
-import AdminDashboard from './pages/AdminDashboard';
-import LoginPage from './pages/LoginPage';
-import RealChangePasswordPage from './pages/RealChangePasswordPage';
-import AdminCreateAccountPanel from './pages/AdminCreateAccountPanel';
-import ModulePreview from './pages/ModulePreview';
 import PortalLayout from './layouts/PortalLayout';
-import TeacherPortal from './pages/portal/TeacherPortal';
-import StudentPortal from './pages/portal/StudentPortal';
-import StudentsPage from './pages/StudentsPage';
 import { SchoolProvider } from './context/SchoolContext';
-import TeachersPage from './pages/TeachersPage';
-import AcademicsPage from './pages/AcademicsPage';
-import AttendancePage from './pages/AttendancePage';
-import RoutinePage from './pages/RoutinePage';
-import ExamsPage from './pages/ExamsPage';
-import NoticesPage from './pages/NoticesPage';
 import { OperationsProvider } from './context/OperationsContext';
 
-const modules = ['settings','help'];
+
+
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RealChangePasswordPage = lazy(() => import('./pages/RealChangePasswordPage'));
+const AdminCreateAccountPanel = lazy(() => import('./pages/AdminCreateAccountPanel'));
+const TeacherPortal = lazy(() => import('./pages/portal/TeacherPortal'));
+const StudentPortal = lazy(() => import('./pages/portal/StudentPortal'));
+const StudentsPage = lazy(() => import('./pages/StudentsPage'));
+const TeachersPage = lazy(() => import('./pages/TeachersPage'));
+const AcademicsPage = lazy(() => import('./pages/AcademicsPage'));
+const AttendancePage = lazy(() => import('./pages/AttendancePage'));
+const RoutinePage = lazy(() => import('./pages/RoutinePage'));
+const ExamsPage = lazy(() => import('./pages/ExamsPage'));
+const NoticesPage = lazy(() => import('./pages/NoticesPage'));
+const HelpPage = lazy(() => import('./pages/HelpPage'));
+
+function Page({children}) {
+  return <Suspense fallback={<div role="status" className="flex min-h-[45vh] items-center justify-center gap-3 p-6 text-sm font-medium text-zinc-600"><span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-zinc-300 border-t-[#65A30D] motion-reduce:animate-none"/>Loading workspace…</div>}>{children}</Suspense>;
+}
 
 function HomeRedirect() {
   const { user, loading } = useAuth();
@@ -32,35 +38,36 @@ function HomeRedirect() {
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage/>}/>
+      <Route path="/login" element={<Page><LoginPage/></Page>}/>
       <Route element={<RequireRole allowPasswordChange/>}>
-        <Route path="/change-password" element={<RealChangePasswordPage/>}/>
+        <Route path="/change-password" element={<Page><RealChangePasswordPage/></Page>}/>
       </Route>
       <Route element={<RequireRole role="admin"/>}>
         <Route element={<DashboardLayout/>}>
-          <Route path="/admin/dashboard" element={<AdminDashboard/>}/>
-          <Route path="/admin/accounts" element={<AdminCreateAccountPanel/>}/>
-          <Route path="/admin/students" element={<StudentsPage/>}/>
-          <Route path="/admin/teachers" element={<TeachersPage/>}/>
-          <Route path="/admin/academics" element={<AcademicsPage/>}/>
-          <Route path="/admin/attendance" element={<AttendancePage/>}/>
-          <Route path="/admin/routine" element={<RoutinePage/>}/>
-          <Route path="/admin/exams" element={<ExamsPage/>}/>
-          <Route path="/admin/notices" element={<NoticesPage/>}/>
-          {modules.map((id) => <Route key={id} path={`/admin/${id}`} element={<ModulePreview moduleId={id}/>}/>)}
+          <Route path="/admin/dashboard" element={<Page><AdminDashboard/></Page>}/>
+          <Route path="/admin/accounts" element={<Page><AdminCreateAccountPanel/></Page>}/>
+          <Route path="/admin/students" element={<Page><StudentsPage/></Page>}/>
+          <Route path="/admin/teachers" element={<Page><TeachersPage/></Page>}/>
+          <Route path="/admin/academics" element={<Page><AcademicsPage/></Page>}/>
+          <Route path="/admin/attendance" element={<Page><AttendancePage/></Page>}/>
+          <Route path="/admin/routine" element={<Page><RoutinePage/></Page>}/>
+          <Route path="/admin/exams" element={<Page><ExamsPage/></Page>}/>
+          <Route path="/admin/notices" element={<Page><NoticesPage/></Page>}/>
+          <Route path="/admin/settings" element={<Navigate to="/admin/academics" replace/>}/>
+          <Route path="/admin/help" element={<Page><HelpPage/></Page>}/>
         </Route>
       </Route>
       <Route element={<RequireRole role="teacher"/>}>
         <Route element={<PortalLayout/>}>
           {['dashboard','classes','attendance','marks','routine','notices','profile'].map(view =>
-            <Route key={view} path={`/teacher/${view}`} element={<TeacherPortal view={view}/>}/>
+            <Route key={view} path={`/teacher/${view}`} element={<Page><TeacherPortal view={view}/></Page>}/>
           )}
         </Route>
       </Route>
       <Route element={<RequireRole role="student"/>}>
         <Route element={<PortalLayout/>}>
           {['dashboard','profile','attendance','routine','results','notices'].map(view =>
-            <Route key={view} path={`/student/${view}`} element={<StudentPortal view={view}/>}/>
+            <Route key={view} path={`/student/${view}`} element={<Page><StudentPortal view={view}/></Page>}/>
           )}
         </Route>
       </Route>

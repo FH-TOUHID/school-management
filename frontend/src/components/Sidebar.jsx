@@ -1,7 +1,8 @@
+import { useSchool } from '../context/SchoolContext';
 import {
   BookOpenText, CalendarCheck2, CalendarDays, ChevronRight, CircleHelp,
   ClipboardList, GraduationCap, LayoutDashboard, Megaphone,
-  School, Settings2, UsersRound, X, ShieldCheck,
+  School, UsersRound, X, ShieldCheck,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
@@ -19,7 +20,6 @@ export const navigation = [
 ];
 
 const secondaryNavigation = [
-  { label: 'School settings', to: '/admin/settings', icon: Settings2 },
   { label: 'Help & support', to: '/admin/help', icon: CircleHelp },
 ];
 
@@ -45,6 +45,7 @@ function SidebarLink({ item, onNavigate }) {
 }
 
 export default function Sidebar({ open, onClose }) {
+  const { academics } = useSchool();
   const closeRef = useRef(null);
   useEffect(() => { if (open) closeRef.current?.focus({ preventScroll: true }); }, [open]);
   return (
@@ -93,7 +94,7 @@ export default function Sidebar({ open, onClose }) {
         <div className="mx-4 mb-4 mt-2 shrink-0 rounded-2xl border border-white/10 bg-[#242428] p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-white">
             <span className="size-2 rounded-full bg-[#A3E635] shadow-[0_0_0_4px_rgba(163,230,53,0.09)]" />
-            Academic session 2026
+            {academics.activeYear ? `Academic session ${academics.activeYear}` : "No active session"}
           </div>
           <p className="mt-2 text-[11px] leading-[1.65] text-zinc-400">Your school workspace is ready. Keep everything in one place.</p>
         </div>

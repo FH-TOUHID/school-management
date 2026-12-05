@@ -1,8 +1,10 @@
+import { useSchool } from '../../context/SchoolContext';
 import { ArrowUpRight, CircleHelp, Inbox, Sparkles } from 'lucide-react';
 
 export function PageHeading({ eyebrow, title, subtitle, action }) {
+  const { academics } = useSchool();
   return <header className="flex flex-wrap items-start justify-between gap-4">
-    <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#65A30D]">{eyebrow} <span className="text-zinc-400">/ 2026</span></p>
+    <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#65A30D]">{eyebrow} <span className="text-zinc-400">/ {academics.activeYear || "No active session"}</span></p>
       <h1 className="mt-2 text-[28px] font-extrabold tracking-[-1.2px] text-[#18181B] sm:text-[35px]">{title}<span className="text-[#84CC16]">.</span></h1>
       <p className="mt-2 max-w-xl text-[13px] leading-6 text-zinc-500">{subtitle}</p>
     </div>{action}
@@ -26,8 +28,8 @@ export function MetricCard({ icon:Icon,label,value,caption,dark=false }) {
 export function EmptyState({title='No records found',description='Try changing the filters or adding a new record.'}) {
   return <div className="flex min-h-44 flex-col items-center justify-center px-6 py-10 text-center"><span className="flex size-12 items-center justify-center rounded-2xl bg-[#F7FEE7] text-[#65A30D]"><Inbox size={23}/></span><p className="mt-4 text-sm font-extrabold text-zinc-800">{title}</p><p className="mt-2 max-w-sm text-xs leading-5 text-zinc-500">{description}</p></div>;
 }
-export function DemoNotice({ children }) {
-  return <div className="flex items-start gap-2.5 rounded-xl border border-[#DCF2B6] bg-[#F7FEE7] px-4 py-3 text-[11px] leading-5 text-[#4D7C0F]"><CircleHelp size={16} className="mt-0.5 shrink-0"/><span>{children || 'UI demo only. Data is kept in this tab and is not saved to the Go backend.'}</span></div>;
+export function InfoNotice({ children }) {
+  return <div className="flex items-start gap-2.5 rounded-xl border border-[#DCF2B6] bg-[#F7FEE7] px-4 py-3 text-[11px] leading-5 text-[#4D7C0F]"><CircleHelp size={16} className="mt-0.5 shrink-0"/><span>{children || 'School records are saved through the Go backend.'}</span></div>;
 }
 export function Toast({ message, onDismiss }) {
   return message ? <div role="status" className="fixed bottom-5 right-4 z-[110] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-2xl bg-[#18181B] px-5 py-3 text-[12px] font-semibold text-white shadow-xl"><span className="size-2 rounded-full bg-[#A3E635]"/>{message}<button onClick={onDismiss} className="ml-1 text-[#A3E635] underline underline-offset-2">Dismiss</button></div> : null;

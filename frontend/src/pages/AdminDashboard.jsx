@@ -6,9 +6,14 @@ import {
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useOperations } from '../context/OperationsContext';
-import { todayISO, offsetISO } from '../data/seedOperations';
+import { todayISO, offsetISO } from '../utils/schoolDates';
 import { periods } from '../components/operations/OperationsUI';
-import { statistics } from '../data/mockData';
+const statistics = [
+  {label:'Total students', icon:'students'},
+  {label:'Teachers', icon:'teachers'},
+  {label:'Attendance today', icon:'attendance'},
+  {label:'Active sections', icon:'classes'},
+];
 import { useStudents } from '../context/StudentsContext';
 import { useSchool } from '../context/SchoolContext';
 
