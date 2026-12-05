@@ -9,7 +9,8 @@ import { useAcademics } from '../../context/useAcademics';
 import { useOperations } from '../../context/useOperations';
 import { todayISO } from '../../utils/schoolDates';
 import { InfoNotice, EmptyState, MetricCard, PageHeading, Toast } from '../../components/operations/OperationsUI';
-import { allowedTeacherExams, shortDate, subjectName, teacherSections, visibleNotices, WEEKDAYS, SLOTS } from '../../utils/portalData';
+import { allowedTeacherExams, shortDate, subjectName, teacherSections, visibleNotices, WEEKDAYS } from '../../utils/portalData';
+import { routineTimeLabel, compareRoutineTime } from '../../utils/routineTimes.mjs';
 
 const card='rounded-[22px] border border-[#E4E4E7] bg-white p-5 sm:p-6';
 const input='min-h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-800 outline-none focus:border-lime-500';
@@ -17,7 +18,7 @@ const action='inline-flex min-h-11 items-center justify-center gap-2 rounded-xl 
 const statuses=[['present','Present','bg-lime-100 text-lime-800'],['absent','Absent','bg-rose-50 text-rose-700'],['late','Late','bg-amber-50 text-amber-700'],['leave','Leave','bg-sky-50 text-sky-700']];
 function SectionTitle({title,subtitle,link,linkText}) {return <div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-lg font-extrabold tracking-tight">{title}</h2>{subtitle&&<p className="mt-1 text-xs text-zinc-500">{subtitle}</p>}</div>{link&&<Link to={link} className="inline-flex items-center gap-1 text-xs font-extrabold text-lime-700 hover:underline">{linkText||'View all'}<ArrowRight size={15}/></Link>}</div>}
 function NoticeCards({records}) {return records.length?<div className="grid gap-3 md:grid-cols-2">{records.map(n=><article key={n.id} className="rounded-2xl border border-zinc-200 bg-[#FAF9F5] p-4 sm:p-5"><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#F7FEE7] px-2.5 py-1 text-[10px] font-bold text-lime-800">{n.category}</span>{n.pinned&&<span className="text-[10px] font-bold text-lime-700">Pinned</span>}<span className="ml-auto text-[10px] text-zinc-500">{shortDate(n.createdAt)}</span></div><h3 className="mt-3 text-sm font-extrabold">{n.title}</h3><p className="mt-2 whitespace-pre-line text-xs leading-6 text-zinc-600">{n.body}</p></article>)}</div>:<EmptyState title="No published notices" description="Updates for teachers will appear here."/>}
-function ScheduleList({items,academics}) {return items.length?<div className="divide-y divide-zinc-100">{items.map(r=><div key={r.id} className="flex items-center gap-3 py-3.5"><span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F7FEE7] text-xs font-extrabold text-lime-800">P{r.period}</span><div className="min-w-0 flex-1"><p className="text-xs font-bold">{subjectName(academics.subjects,r.subjectId)}</p><p className="mt-1 text-[11px] text-zinc-500">Class {r.className} · Section {r.section} · {WEEKDAYS[r.weekday]}</p></div><span className="hidden text-right text-[10px] text-zinc-400 sm:block">{SLOTS[r.period-1]||'Scheduled'}</span></div>)}</div>:<EmptyState title="No classes on your routine" description="Ask Admin to configure your class schedule."/>}
+function ScheduleList({items,academics}) {return items.length?<div className="divide-y divide-zinc-100">{items.map(r=><div key={r.id} className="flex items-center gap-3 py-3.5"><span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F7FEE7] text-xs font-extrabold text-lime-800">P{r.period}</span><div className="min-w-0 flex-1"><p className="text-xs font-bold">{subjectName(academics.subjects,r.subjectId)}</p><p className="mt-1 text-[11px] text-zinc-500">Class {r.className} · Section {r.section} · {WEEKDAYS[r.weekday]}</p></div><span className="text-right text-[10px] text-zinc-500">{routineTimeLabel(r)}</span></div>)}</div>:<EmptyState title="No classes on your routine" description="Ask Admin to configure your class schedule."/>}
 
 export default function TeacherPortal({view='dashboard'}) {
   const {user}=useAuth();const {linkedProfileId}=useSchool();
@@ -26,7 +27,7 @@ export default function TeacherPortal({view='dashboard'}) {
   const teacher=teachers.find(t=>t.id===linkedProfileId);
   const sections=useMemo(()=>teacherSections(teacher),[teacher]);
   const studentsInClasses=useMemo(()=>students.filter(s=>s.status==='Active'&&s.academicYear===academics.activeYear&&sections.some(c=>c.className===s.className&&c.section===s.section)),[students,sections,academics.activeYear]);
-  const teacherRoutine=useMemo(()=>routine.filter(r=>r.teacherId===teacher?.id).sort((a,b)=>a.weekday-b.weekday||a.period-b.period),[routine,teacher]);
+  const teacherRoutine=useMemo(()=>routine.filter(r=>r.teacherId===teacher?.id).sort((a,b)=>a.weekday-b.weekday||compareRoutineTime(a,b)),[routine,teacher]);
   const teacherExams=useMemo(()=>allowedTeacherExams(teacher,exams),[teacher,exams]);
   const announcements=useMemo(()=>visibleNotices(notices,'teacher'),[notices]);
   const [classKey,setClassKey]=useState(''); const [date,setDate]=useState(todayISO());

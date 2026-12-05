@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"example.com/school-management/backend/internal/storage"
@@ -47,7 +48,10 @@ type Session struct {
 	ExpiresAt   time.Time `json:"expiresAt"`
 }
 
-type Service struct{ Store *storage.Store }
+type Service struct {
+	Store *storage.Store
+	loginMu sync.Mutex
+}
 
 func NewService(store *storage.Store) (*Service, error) {
 	if err := store.EnsureCollection("users"); err != nil {
@@ -229,6 +233,8 @@ func (s *Service) RevokeSession(raw string) error {
 	})
 }
 func (s *Service) Login(loginID, password string, ttl time.Duration) (PublicUser, string, error) {
+	s.loginMu.Lock()
+	defer s.loginMu.Unlock()
 	u, err := s.authenticate(loginID, password)
 	if err != nil {
 		return PublicUser{}, "", err

@@ -31,6 +31,8 @@ type RoutineEntry struct {
 	Section      string `json:"section"`
 	Weekday      int    `json:"weekday"`
 	Period       int    `json:"period"`
+	StartTime    string `json:"startTime,omitempty"`
+	EndTime      string `json:"endTime,omitempty"`
 	SubjectID    string `json:"subjectId"`
 	TeacherID    string `json:"teacherId"`
 	Room         string `json:"room"`
@@ -304,7 +306,8 @@ func (h HTTP) SaveAttendance(w http.ResponseWriter, r *http.Request) {
 	h.commitOperations(w, s, o, u)
 }
 func validRoutine(s Snapshot, r RoutineEntry) error {
-	if !sectionExists(s, r.ClassName, r.Section) || r.Weekday < 0 || r.Weekday > 4 || r.Period < 1 || r.Period > 5 || len([]rune(r.Room)) > 20 || r.AcademicYear != s.Academics.ActiveYear || !has(s.Academics.ClassSubjects[r.ClassName], r.SubjectID) {
+	if _, _, err := routineMinutes(r); err != nil { return err }
+	if !sectionExists(s, r.ClassName, r.Section) || r.Weekday < 0 || r.Weekday > 4 || len([]rune(r.Room)) > 20 || r.AcademicYear != s.Academics.ActiveYear || !has(s.Academics.ClassSubjects[r.ClassName], r.SubjectID) {
 		return errors.New("Invalid section, subject, period, room or academic year")
 	}
 	t, ok := teacherByID(s, r.TeacherID)
@@ -348,19 +351,9 @@ func (h HTTP) SaveRoutine(w http.ResponseWriter, r *http.Request) {
 			idx = i
 			continue
 		}
-		if old.Weekday == entry.Weekday && old.Period == entry.Period && old.AcademicYear == entry.AcademicYear {
-			if old.ClassName == entry.ClassName && old.Section == entry.Section {
-				fail(w, 409, "This section already has a class in that slot")
-				return
-			}
-			if old.TeacherID == entry.TeacherID {
-				fail(w, 409, "Teacher already has a class in this slot")
-				return
-			}
-			if entry.Room != "" && strings.EqualFold(old.Room, entry.Room) {
-				fail(w, 409, "Room already booked in this slot")
-				return
-			}
+		if message := routineConflict(old, entry); message != "" {
+			fail(w, 409, message)
+			return
 		}
 	}
 	if entry.ID == "" {

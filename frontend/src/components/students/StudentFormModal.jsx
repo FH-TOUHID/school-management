@@ -39,6 +39,8 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
   const classOptions = academics.classes.map(c=>c.name);
   const [form, setForm] = useState(() => student ? { ...student } : { ...initial, className: academics.classes[0]?.name || '', section: academics.classes[0]?.sections[0] || '' });
   const [errors, setErrors] = useState({});
+  const [createLogin, setCreateLogin] = useState(false);
+  const [login, setLogin] = useState({loginId:'', password:''});
   const [saveError,setSaveError]=useState('');const [saving,setSaving]=useState(false);
   const dialogRef = useDialogAccessibility(onClose);
   const editing = mode === 'edit';
@@ -54,6 +56,10 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
     if (!academics.classes.some(c=>c.name===form.className && c.sections.includes(form.section))) {
       nextErrors.section = 'Select a valid class and section.';
     }
+    if (!editing && createLogin) {
+      if (login.loginId.trim().length < 3 || login.loginId.trim().length > 100) nextErrors.loginId = 'Enter a login ID or email (3–100 characters).';
+      if (login.password.length < 12 || login.password.length > 128) nextErrors.password = 'Use a temporary password of 12–128 characters.';
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
       requestAnimationFrame(() => {
@@ -66,7 +72,7 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
     const fields = { ...form };
     delete fields.id;
     delete fields.academicYear;
-    if(saving)return;setSaving(true);setSaveError('');try{const error=await onSave({ ...fields, name: form.name.trim(), roll: String(Number(form.roll)), email: form.email.trim(), phone: form.phone.trim() });if(error)setSaveError(error);}finally{setSaving(false);}
+    if(saving)return;setSaving(true);setSaveError('');try{const error=await onSave({ ...fields, name: form.name.trim(), roll: String(Number(form.roll)), email: form.email.trim(), phone: form.phone.trim() }, !editing && createLogin ? {loginId:login.loginId.trim(), password:login.password} : null);if(error)setSaveError(error);}finally{setSaving(false);}
   }
   const input = (field, props = {}) => ({ ...props, value: form[field] || '', onChange: (event) => set(field, event.target.value), className: fieldClass, 'aria-invalid': Boolean(errors[field]) });
 
@@ -82,7 +88,7 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
         </div>
         <form onSubmit={submit} noValidate className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin]" id="student-form">
           <div className="space-y-5 px-5 py-5 sm:px-7 sm:py-6">{saveError&&<p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{saveError}</p>}
-            <div className="rounded-xl border border-[#D9F99D] bg-[#F7FEE7] px-4 py-3 text-[12px] leading-5 text-[#3F6212]"><Info size={16} className="mr-2 inline"/>This profile is saved by the Go backend. Link a student login from Accounts.</div>
+            <div className="rounded-xl border border-[#D9F99D] bg-[#F7FEE7] px-4 py-3 text-[12px] leading-5 text-[#3F6212]"><Info size={16} className="mr-2 inline"/>This profile is saved by the Go backend. Optionally create and link a login now, or link it later from Accounts.</div>
             <div>
               <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.14em] text-zinc-400">Personal information</p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -104,11 +110,20 @@ export default function StudentFormModal({ mode, student, students, onClose, onS
                 {editing && <FormField label="Student ID"><input value={student.id} readOnly className={`${fieldClass} bg-zinc-50 text-zinc-500`}/></FormField>}
               </div>
             </div>
+            {!editing && <div className="border-t border-zinc-100 pt-5 space-y-4">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-zinc-400">Student login (optional)</p>
+              <label className="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={createLogin} disabled={saving} onChange={e=>setCreateLogin(e.target.checked)}/> Create and link login account automatically</label>
+              {createLogin && <div className="grid gap-4 sm:grid-cols-2">
+                <FormField label="Login ID or email" required error={errors.loginId}><input className={fieldClass} value={login.loginId} maxLength={100} disabled={saving} aria-invalid={Boolean(errors.loginId)} onChange={e=>setLogin(old=>({...old,loginId:e.target.value}))} placeholder="e.g. student01" autoComplete="off"/></FormField>
+                <FormField label="Temporary password" required error={errors.password}><input className={fieldClass} value={login.password} type="password" minLength={12} maxLength={128} disabled={saving} aria-invalid={Boolean(errors.password)} onChange={e=>setLogin(old=>({...old,password:e.target.value}))} autoComplete="new-password"/></FormField>
+                <p className="sm:col-span-2 text-xs text-zinc-500">The student must change the temporary password at first login. If account creation or linking fails after the profile is saved, finish setup from Accounts; do not add the student again.</p>
+              </div>}
+            </div>}
           </div>
         </form>
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-zinc-100 bg-white px-4 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] sm:gap-3 sm:px-7 sm:py-4">
           <button type="button" onClick={onClose} className="rounded-xl border border-[#E4E4E7] px-4 py-3 text-[12px] font-bold text-zinc-700 hover:bg-zinc-50">Cancel</button>
-          <button type="submit" disabled={saving} form="student-form" className="inline-flex items-center gap-2 rounded-xl bg-[#18181B] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#333339]"><Save size={16}/>{editing ? 'Save changes' : 'Add student'}</button>
+          <button type="submit" disabled={saving} form="student-form" className="inline-flex items-center gap-2 rounded-xl bg-[#18181B] px-5 py-3 text-[12px] font-bold text-white transition hover:bg-[#333339]"><Save size={16}/>{saving ? 'Saving…' : editing ? 'Save changes' : createLogin ? 'Add student & link login' : 'Add student'}</button>
         </div>
       </section>
     </div>,

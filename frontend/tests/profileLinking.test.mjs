@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { filterAccounts, filterProfiles, setProfileLink, createLinkedAccount } from '../src/utils/profileLinking.mjs';
+const students = [{id:'STU-a',name:'Rahim Ahmed',className:'9',section:'A',roll:'1'}, {id:'STU-b',name:'Rahim Ahmed',className:'9',section:'B',roll:'2'}, {id:'STU-c',name:'Karim',className:'10',section:'A',roll:'1'}];
+const teachers = [{id:'TCH-a',name:'Rana',designation:'Math Teacher'}];
+const accounts = [{id:'u1',name:'Rahim Ahmed',loginId:'student01',role:'student'}, {id:'u2',name:'Rana',loginId:'teacher01',role:'teacher'}];
+const snapshot = () => ({students, teachers, links:{u2:'TCH-a'}});
+test('account search matches login ID and respects role',()=>assert.deepEqual(filterAccounts(accounts,' STUDENT01 ','student').map(a=>a.id),['u1']));
+test('profile search disambiguates duplicate names using class and section',()=>assert.deepEqual(filterProfiles(students,{query:'rahim',className:'9',section:'B'}).map(p=>p.id),['STU-b']));
+test('search matches full ID and exact roll',()=>{assert.equal(filterProfiles(students,{query:'STU-b'})[0].id,'STU-b');assert.deepEqual(filterProfiles(students,{query:'1'}).map(p=>p.id),['STU-a','STU-c']);});
+test('other account links excluded; current link remains selectable',()=>{assert.deepEqual(filterProfiles(students,{links:{u1:'STU-a',u2:'STU-b'},accountId:'u1'}).map(p=>p.id),['STU-a','STU-c']);});
+test('teacher designation is searchable',()=>assert.equal(filterProfiles(teachers,{query:'math'})[0].id,'TCH-a'));
+test('link, unlink and prevent cross-role or duplicate assignment',()=>{const s=snapshot();setProfileLink(s,accounts[0],'STU-a');assert.equal(s.links.u1,'STU-a');assert.throws(()=>setProfileLink(s,{id:'u3',role:'student'},'STU-a'),/already linked/);assert.throws(()=>setProfileLink(s,accounts[0],'TCH-a'),/not available/);setProfileLink(s,accounts[0],'');assert.equal(s.links.u1,undefined);assert.equal(s.links.u2,'TCH-a');});
+test('large roster can locate last student by full ID',()=>{const rows=Array.from({length:1000},(_,i)=>({id:`STU-${i}`,name:`Student ${i}`,roll:String(i+1),className:'9',section:'A'}));assert.deepEqual(filterProfiles(rows,{query:'STU-999'}).map(x=>x.id),['STU-999']);});
+test('create and link calls account creation once and records returned ID',async()=>{const s=snapshot();let calls=0;const result=await createLinkedAccount({createAccount:async()=>{calls++;return {user:accounts[0]};},mutate:async fn=>fn(s),account:{role:'student'},profileId:'STU-a'});assert.equal(calls,1);assert.equal(result.user.id,'u1');assert.equal(result.linkError,'');assert.equal(s.links.u1,'STU-a');});
+test('link failure reports created account separately without retrying creation',async()=>{let calls=0;const result=await createLinkedAccount({createAccount:async()=>{calls++;return {user:accounts[0]};},mutate:async()=>{throw Error('revision conflict');},account:{role:'student'},profileId:'STU-a'});assert.equal(calls,1);assert.equal(result.user.id,'u1');assert.equal(result.linkError,'revision conflict');});
+test('account creation failure does not attempt link',async()=>{let linked=false;await assert.rejects(createLinkedAccount({createAccount:async()=>{throw Error('duplicate login');},mutate:async()=>{linked=true;},account:{role:'student'},profileId:'STU-a'}),/duplicate login/);assert.equal(linked,false);});

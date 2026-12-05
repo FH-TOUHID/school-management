@@ -34,4 +34,5 @@ export const authApi = {
   }),
   createAccount: (account) => apiRequest("/api/admin/users", { method: "POST", body: account }),
   listAccounts: () => apiRequest("/api/admin/users"),
+  deleteAccount: (id) => apiRequest(`/api/admin/users/${encodeURIComponent(id)}`, { method: "DELETE" }),
 };

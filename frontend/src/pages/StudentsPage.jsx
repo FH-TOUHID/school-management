@@ -5,6 +5,9 @@ import { BookOpenText, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRig
 import StudentFormModal from '../components/students/StudentFormModal';
 import { useStudents } from '../context/useStudents';
 import { useAcademics } from '../context/useAcademics';
+import { useSchool } from '../context/useSchool';
+import { authApi } from '../services/authApi';
+import { createLinkedAccount } from '../utils/profileLinking.mjs';
 
 const PAGE_SIZE = 7;
 const tones = ['bg-violet-100 text-violet-700', 'bg-orange-100 text-orange-700', 'bg-[#E9F8F0] text-emerald-700', 'bg-blue-100 text-blue-700', 'bg-rose-100 text-rose-700'];
@@ -52,10 +55,12 @@ function MetricCard({ icon: Icon, label, value, helper, dark = false }) {
 export default function StudentsPage() {
   const { students, addStudent, editStudent, deleteStudent, busy } = useStudents();
   const { academics } = useAcademics();
+  const { mutate } = useSchool();
   const [filters, setFilters] = useState(initialFilters);
   const [page, setPage] = useState(1);
   const [modal, setModal] = useState(null); // {type, id?}
   const [toast, setToast] = useState('');
+  const [toastWarning, setToastWarning] = useState(false);
   const [showFiltersMobile, setShowFiltersMobile] = useState(false);
   const selected = modal?.id ? students.find((student) => student.id === modal.id) : null;
 
@@ -72,13 +77,28 @@ export default function StudentsPage() {
   const hasFilters = Object.values(filters).some(Boolean);
   function changeFilter(field, value) { setFilters((current) => ({ ...current, [field]: value })); setPage(1); }
   function clearFilters() { setFilters(initialFilters); setPage(1); }
-  function notify(message) { setToast(message); }
-  async function saveStudent(data) {
-    try { if (modal.type === 'edit' && selected) { await editStudent(selected.id, data); notify(`${data.name} updated successfully.`); }
-    else { const record = await addStudent(data); notify(`${record.name} added (${record.id}).`); }
-    setModal(null); setPage(1); } catch(e){notify(e.message);return e.message;}
+  function notify(message, warning=false) { setToast(message); setToastWarning(warning); }
+  async function saveStudent(data, login=null) {
+    try {
+      if (modal.type === 'edit' && selected) {
+        await editStudent(selected.id, data);
+        notify(`${data.name} updated successfully.`);
+      } else {
+        const record=await addStudent(data);
+        if (login) {
+          try {
+            const outcome=await createLinkedAccount({createAccount:authApi.createAccount,mutate,account:{name:record.name,role:'student',loginId:login.loginId,password:login.password},profileId:record.id});
+            if (outcome.linkError) notify(`${record.name} and login ${outcome.user.loginId} created, but linking failed: ${outcome.linkError}. Open Accounts and link the existing account. Do not add the student again.`,true);
+            else notify(`${record.name} added and login ${outcome.user.loginId} linked successfully.`);
+          } catch(e) {
+            notify(`${record.name} saved, but login setup failed: ${e.message}. Check Accounts for ${login.loginId}, then create or link the login there. Do not add the student again.`,true);
+          }
+        } else notify(`${record.name} added (${record.id}).`);
+      }
+      setModal(null); setPage(1);
+    } catch(e) {notify(e.message,true);return e.message;}
   }
-  async function confirmDelete() { try {if (selected) { await deleteStudent(selected.id); notify(`${selected.name} deleted.`); } setModal(null); setPage(1);}catch(e){notify(e.message);} }
+  async function confirmDelete() { try {if (selected) { await deleteStudent(selected.id); notify(`${selected.name} deleted.`); } setModal(null); setPage(1);}catch(e){notify(e.message,true);} }
   useEffect(() => { document.title = 'Student management · SMS'; }, []);
 
   return <div className="animate-enter space-y-6 pb-4 sm:space-y-7">
@@ -117,7 +137,7 @@ export default function StudentsPage() {
     </section>
 
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4E4E7] bg-[#FAF9F5] px-5 py-4"><div className="flex items-center gap-3"><span className="rounded-xl bg-[#F7FEE7] p-2.5 text-[#4D7C0F]"><Info size={18}/></span><div><p className="text-[12px] font-bold">School directory mode</p><p className="mt-1 text-[11px] leading-5 text-zinc-500">Changes are saved to Go JSON storage.</p></div></div><span className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-[10px] font-bold text-zinc-500">JSON storage</span></div>
-    {toast && <div role="status" aria-live="polite" className="fixed bottom-5 right-4 z-[90] flex max-w-[calc(100vw-32px)] items-center gap-3 rounded-2xl border border-[#D9F99D] bg-white px-4 py-3 shadow-[0_20px_60px_rgba(0,0,0,0.15)] sm:right-7"><span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#F7FEE7] text-[#4D7C0F]"><Check size={18}/></span><p className="text-[12px] font-semibold text-zinc-800">{toast}</p><button type="button" className="ml-2 text-zinc-500" aria-label="Dismiss notification" onClick={() => setToast('')}><X size={16}/></button></div>}
+    {toast && <div role={toastWarning?'alert':'status'} aria-live="polite" className="fixed bottom-5 right-4 z-[90] flex max-w-[calc(100vw-32px)] items-center gap-3 rounded-2xl border border-[#D9F99D] bg-white px-4 py-3 shadow-[0_20px_60px_rgba(0,0,0,0.15)] sm:right-7"><span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${toastWarning?'bg-red-50 text-red-600':'bg-[#F7FEE7] text-[#4D7C0F]'}`}>{toastWarning?<Info size={18}/>:<Check size={18}/>}</span><p className="text-[12px] font-semibold text-zinc-800">{toast}</p><button type="button" className="ml-2 text-zinc-500" aria-label="Dismiss notification" onClick={() => setToast('')}><X size={16}/></button></div>}
     {modal?.type === 'add' && <StudentFormModal mode="add" students={students} onClose={() => setModal(null)} onSave={saveStudent}/>}
     {modal?.type === 'edit' && selected && <StudentFormModal mode="edit" student={selected} students={students} onClose={() => setModal(null)} onSave={saveStudent}/>}
     {modal?.type === 'details' && selected && <StudentDetail student={selected} onClose={() => setModal(null)} onEdit={() => setModal({ type: 'edit', id: selected.id })} onDelete={() => setModal({ type: 'delete', id: selected.id })}/>}

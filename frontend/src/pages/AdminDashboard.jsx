@@ -7,7 +7,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useOperations } from '../context/useOperations';
 import { todayISO, offsetISO } from '../utils/schoolDates';
-import { periods } from '../components/operations/operationConstants';
+import { routineTimeLabel, compareRoutineTime } from '../utils/routineTimes.mjs';
 const statistics = [
   {label:'Total students', icon:'students'},
   {label:'Teachers', icon:'teachers'},
@@ -68,8 +68,8 @@ export default function AdminDashboard() {
   const present=todays.filter(a=>a.status==='present').length;
   const chartDays=Array.from({length:7},(_,i)=>{const date=offsetISO(i-6);const rows=attendance.filter(a=>a.date===date);const count=rows.filter(a=>a.status==='present').length;return {date,total:rows.length,count,rate:rows.length?Math.round(count/rows.length*100):null};});
   const weekday=new Date(today+'T12:00:00').getDay();
-  const todaysRoutine=routine.filter(r=>r.weekday===weekday).sort((a,b)=>a.period-b.period);
-  const schedule=todaysRoutine.map(r=>({id:r.id,time:`P${r.period}`,title:academics.subjects.find(s=>s.id===r.subjectId)?.name||'Subject',meta:`Class ${r.className} · ${r.section} · ${teachers.find(t=>t.id===r.teacherId)?.name||'Teacher'}`,period:periods.find(p=>p.id===r.period)?.time,accent:'#A3E635'}));
+  const todaysRoutine=routine.filter(r=>r.weekday===weekday).sort(compareRoutineTime);
+  const schedule=todaysRoutine.map(r=>({id:r.id,time:`P${r.period}`,title:academics.subjects.find(s=>s.id===r.subjectId)?.name||'Subject',meta:`Class ${r.className} · ${r.section} · ${teachers.find(t=>t.id===r.teacherId)?.name||'Teacher'}`,period:routineTimeLabel(r),accent:'#A3E635'}));
   const dashboardStatistics = statistics.map(item=>({...item,value:item.icon==='students'?String(students.length):item.icon==='teachers'?String(teachers.length):item.icon==='classes'?String(academics.classes.reduce((n,c)=>n+c.sections.length,0)):(todays.length?`${Math.round(present/todays.length*100)}%`:'—'),change:'Live',detail:item.icon==='attendance'?`${present}/${todays.length} marked present`:'saved school records'}));
   const [query, setQuery] = useState('');
   const [showAllStudents, setShowAllStudents] = useState(false);
