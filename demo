@@ -1,0 +1,29 @@
+//fresh admin account
+unset DATA_DIR ADDR CORS_ORIGIN COOKIE_SECURE
+
+read -rsp "Enter admin password: " ADMIN_INITIAL_PASSWORD
+echo
+export ADMIN_INITIAL_PASSWORD
+
+go run ./cmd/create-admin
+
+unset ADMIN_INITIAL_PASSWORD
+
+//new admin
+read -rsp "New admin password: " ADMIN_NEW_PASSWORD
+echo
+export ADMIN_NEW_PASSWORD
+
+go run ./cmd/replace-admin
+
+unset ADMIN_NEW_PASSWORD
+
+//setup
+SETUP_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(32))')
+
+echo "$SETUP_KEY"
+
+SMS_SETUP_KEY="$SETUP_KEY" go run ./cmd/server
+
+//
+64ab5701ac0699436f91abfa6b2f96b616bf54a58ad8d86229fdada6eab262e2

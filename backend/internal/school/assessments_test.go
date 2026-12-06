@@ -69,7 +69,7 @@ func TestAssessmentFlow(t *testing.T) {
 	mux.HandleFunc("GET /api/assessments", g.RequireRoles("admin", "teacher", "student")(h.GetAssessment))
 	mux.HandleFunc("POST /api/assessments", g.RequireRoles("admin", "teacher")(h.SaveAssessment))
 	mux.HandleFunc("GET /api/operations", g.RequireRoles("admin", "teacher", "student")(h.GetOperations))
-	mux.HandleFunc("PUT /api/operations/attendance", g.RequireRoles("admin", "teacher")(h.SaveAttendance))
+	mux.HandleFunc("PUT /api/operations/attendance", g.RequireRoles("teacher")(h.SaveAttendance))
 	mux.HandleFunc("PUT /api/operations/routine", g.RequireRoles("admin")(h.SaveRoutine))
 	mux.HandleFunc("DELETE /api/operations/routine", g.RequireRoles("admin")(h.DeleteRoutine))
 	call := func(method, path, token string, payload any, want int) []byte {

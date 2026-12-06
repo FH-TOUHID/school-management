@@ -28,6 +28,7 @@ function Workspace({ children, user }) {
   },[fetchRecords]);
   const load=()=>{if(!user||locked.current)return;setLoading(true);setError('');void fetchRecords();};
   const save=useCallback(async(path,method,body)=>{
+    if(path==='/api/operations/attendance'&&user?.role!=='teacher')throw new Error('Only assigned teachers can mark or update attendance.');
     if(!user||loading||error||locked.current)throw new Error('Records are unavailable or another save is in progress.');
     locked.current=true;setBusy(true);
     const ticket=++generation.current;

@@ -249,8 +249,8 @@ func (h HTTP) SaveAttendance(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	if u.Role != "admin" && u.Role != "teacher" {
-		fail(w, 403, "Only staff can mark attendance")
+	if u.Role != "teacher" {
+		fail(w, 403, "Only assigned teachers can mark or update attendance")
 		return
 	}
 	var in attendanceRequest

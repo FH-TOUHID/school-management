@@ -67,7 +67,7 @@ func TestOperationsFlow(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("PUT /api/school", g.RequireRoles("admin")(h.Put))
 	mux.HandleFunc("GET /api/operations", g.RequireRoles("admin", "teacher", "student")(h.GetOperations))
-	mux.HandleFunc("PUT /api/operations/attendance", g.RequireRoles("admin", "teacher")(h.SaveAttendance))
+	mux.HandleFunc("PUT /api/operations/attendance", g.RequireRoles("teacher")(h.SaveAttendance))
 	mux.HandleFunc("PUT /api/operations/routine", g.RequireRoles("admin")(h.SaveRoutine))
 	mux.HandleFunc("DELETE /api/operations/routine", g.RequireRoles("admin")(h.DeleteRoutine))
 	call := func(method, path, token string, payload any, want int) []byte {
@@ -117,6 +117,8 @@ func TestOperationsFlow(t *testing.T) {
 		t.Fatal("unexpected seed")
 	}
 	in := attendanceRequest{Revision: 0, Date: day, ClassName: "9", Section: "A", Records: []attendanceInput{{"STU-1", "present"}, {"STU-2", "late"}}}
+	op("PUT", "/api/operations/attendance", "", in, 401)
+	op("PUT", "/api/operations/attendance", adminToken, in, 403)
 	op("PUT", "/api/operations/attendance", studentToken, in, 403)
 	bad := in
 	bad.Section = "C"
@@ -134,12 +136,32 @@ func TestOperationsFlow(t *testing.T) {
 	if len(o.Attendance) != 2 || o.Revision != 1 {
 		t.Fatal("attendance save")
 	}
-	op("PUT", "/api/operations/attendance", adminToken, in, 409)
+	op("PUT", "/api/operations/attendance", teacherToken, in, 409)
 	in.Revision = 1
 	in.Records = []attendanceInput{{"STU-1", "absent"}}
-	o = op("PUT", "/api/operations/attendance", adminToken, in, 200)
+	// Admin must not change existing attendance even with a valid revision.
+	op("PUT", "/api/operations/attendance", adminToken, in, 403)
+	// A direct handler call also rejects admin, independent of route middleware.
+	body, _ := json.Marshal(in)
+	req := httptest.NewRequest("PUT", "/api/operations/attendance", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req.AddCookie(&http.Cookie{Name: auth.SessionCookie, Value: adminToken})
+	response := httptest.NewRecorder()
+	h.SaveAttendance(response, req)
+	if response.Code != 403 {
+		t.Fatalf("direct handler accepted admin: %d", response.Code)
+	}
+	unchanged := op("GET", "/api/operations", adminToken, nil, 200)
+	if unchanged.Revision != 1 || len(unchanged.Attendance) != 2 || unchanged.Attendance[0].Status != "present" {
+		t.Fatal("rejected admin request changed attendance")
+	}
+	o = op("PUT", "/api/operations/attendance", teacherToken, in, 200)
 	if len(o.Attendance) != 2 || o.Revision != 2 {
 		t.Fatal("duplicate or lost attendance")
+	}
+	adminView := op("GET", "/api/operations", adminToken, nil, 200)
+	if adminView.Revision != 2 || len(adminView.Attendance) != 2 || adminView.Attendance[0].Status != "absent" || adminView.Attendance[0].MarkedBy != teacher.ID {
+		t.Fatal("admin overview missing teacher correction or actor")
 	}
 	studentView := op("GET", "/api/operations", studentToken, nil, 200)
 	if len(studentView.Attendance) != 1 || studentView.Attendance[0].Status != "absent" || studentView.Attendance[0].MarkedBy != "" {

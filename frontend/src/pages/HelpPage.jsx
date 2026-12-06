@@ -4,7 +4,7 @@ const steps = [
   {icon:BookOpenText, title:'Set up academics', text:'Choose an academic session, then create classes, sections and subject mappings.', to:'/admin/academics'},
   {icon:UsersRound, title:'Build the school directory', text:'Add students and teachers. Assign teachers to the correct subjects and sections.', to:'/admin/students'},
   {icon:ShieldCheck, title:'Create and link accounts', text:'Create each login and link it to the corresponding profile. Share temporary passwords privately.', to:'/admin/accounts'},
-  {icon:CalendarCheck2, title:'Manage the school day', text:'Record attendance and check the class routine. Teachers can mark their assigned students.', to:'/admin/attendance'},
+  {icon:CalendarCheck2, title:'Manage the school day', text:'View attendance and check the class routine. Only assigned teachers can record or update attendance.', to:'/admin/attendance'},
   {icon:GraduationCap, title:'Publish examination results', text:'Complete every subject mark, review results, then publish for students.', to:'/admin/exams'},
 ];
 export default function HelpPage(){

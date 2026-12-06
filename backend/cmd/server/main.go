@@ -43,7 +43,7 @@ func main() {
 	mux.HandleFunc("GET /api/school", httpAuth.RequireRoles("admin", "teacher", "student")(schoolHTTP.Get))
 	mux.HandleFunc("PUT /api/school", httpAuth.RequireRoles("admin")(schoolHTTP.Put))
 	mux.HandleFunc("GET /api/operations", httpAuth.RequireRoles("admin", "teacher", "student")(schoolHTTP.GetOperations))
-	mux.HandleFunc("PUT /api/operations/attendance", httpAuth.RequireRoles("admin", "teacher")(schoolHTTP.SaveAttendance))
+	mux.HandleFunc("PUT /api/operations/attendance", httpAuth.RequireRoles("teacher")(schoolHTTP.SaveAttendance))
 	mux.HandleFunc("PUT /api/operations/routine", httpAuth.RequireRoles("admin")(schoolHTTP.SaveRoutine))
 	mux.HandleFunc("DELETE /api/operations/routine", httpAuth.RequireRoles("admin")(schoolHTTP.DeleteRoutine))
 	mux.HandleFunc("GET /api/assessments", httpAuth.RequireRoles("admin", "teacher", "student")(schoolHTTP.GetAssessment))
