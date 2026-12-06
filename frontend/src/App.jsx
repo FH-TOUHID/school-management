@@ -11,6 +11,9 @@ import { OperationsProvider } from './context/OperationsContext';
 
 
 
+const AuthorityDashboard = lazy(() => import('./pages/AuthorityPages').then(m => ({default:m.AuthorityDashboard})));
+const AuthoritySetupPage = lazy(() => import('./pages/AuthorityPages').then(m => ({default:m.AuthoritySetupPage})));
+const AuthorityRecoveryPage = lazy(() => import('./pages/AuthorityPages').then(m => ({default:m.AuthorityRecoveryPage})));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RealChangePasswordPage = lazy(() => import('./pages/RealChangePasswordPage'));
@@ -40,6 +43,11 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<Page><LoginPage/></Page>}/>
+      <Route path="/authority/setup" element={<Page><AuthoritySetupPage/></Page>}/>
+      <Route path="/authority/recovery" element={<Page><AuthorityRecoveryPage/></Page>}/>
+      <Route element={<RequireRole role="super_admin"/>}>
+        <Route path="/super_admin/dashboard" element={<Page><AuthorityDashboard/></Page>}/>
+      </Route>
       <Route element={<RequireRole allowPasswordChange/>}>
         <Route path="/change-password" element={<Page><RealChangePasswordPage/></Page>}/>
       </Route>

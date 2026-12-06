@@ -1,3 +1,3 @@
 export function getHomeRoute(role) {
-  return ['admin', 'teacher', 'student'].includes(role) ? `/${role}/dashboard` : '/login';
+  return ['super_admin', 'admin', 'teacher', 'student'].includes(role) ? `/${role}/dashboard` : '/login';
 }

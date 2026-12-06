@@ -19,6 +19,10 @@ var ErrLoginExists = errors.New("login ID already exists")
 var ErrNoAccount = errors.New("account not found")
 
 type User struct {
+	RecoveryHash string `json:"recoveryHash,omitempty"`
+	AuthorityAudit []AuthorityEvent `json:"authorityAudit,omitempty"`
+	SchoolName string `json:"schoolName,omitempty"`
+	Designation string `json:"designation,omitempty"`
 	ID                 string    `json:"id"`
 	LoginID            string    `json:"loginId"`
 	Name               string    `json:"name"`
@@ -102,6 +106,7 @@ func (s *Service) createUser(name, loginID, role, password string, initialAdmin 
 			return nil, err
 		}
 		if initialAdmin {
+			if hasAuthority(all) { return nil, ErrAuthorityDenied }
 			for _, u := range all {
 				if u.Role == "admin" {
 					return nil, errors.New("admin already exists")

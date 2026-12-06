@@ -92,6 +92,11 @@ func run(dir, addr, password string, input io.Reader, output io.Writer) error {
 }
 
 func main() {
+	fmt.Fprintln(os.Stderr, "Legacy admin command disabled. Use SMS Authority web setup or dashboard.")
+	os.Exit(1)
+}
+
+func legacyMain() {
 	dir := os.Getenv("DATA_DIR")
 	if dir == "" {
 		dir = "data"

@@ -80,6 +80,7 @@ func (s *Service) ReplaceAdmin(expectedID, name, loginID, password string) (Admi
 		if err := json.Unmarshal(existing, &users); err != nil {
 			return nil, err
 		}
+		if hasAuthority(users) { return nil, ErrAuthorityDenied }
 		i, err := soleAdminIndex(users)
 		if err != nil {
 			return nil, err

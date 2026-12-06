@@ -35,8 +35,11 @@ func main() {
 		log.Fatal(err)
 	}
 	httpAuth := auth.NewHTTP(service, secureCookie)
+	httpAuth.AuthoritySetupKey = os.Getenv("SMS_SETUP_KEY")
+	_ = os.Unsetenv("SMS_SETUP_KEY")
 	mux := http.NewServeMux()
 	schoolHTTP := school.HTTP{Store: store, Auth: service, Mutex: &sync.Mutex{}}
+	httpAuth.RegisterAuthorityRoutes(mux, schoolHTTP.Mutex)
 	mux.HandleFunc("GET /api/school", httpAuth.RequireRoles("admin", "teacher", "student")(schoolHTTP.Get))
 	mux.HandleFunc("PUT /api/school", httpAuth.RequireRoles("admin")(schoolHTTP.Put))
 	mux.HandleFunc("GET /api/operations", httpAuth.RequireRoles("admin", "teacher", "student")(schoolHTTP.GetOperations))

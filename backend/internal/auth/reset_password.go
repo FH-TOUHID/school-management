@@ -41,6 +41,7 @@ func (s *Service) resetPassword(targetID, password string, actor *User) error {
 		if users == nil {
 			return nil, errors.New("invalid users collection")
 		}
+		if actor == nil && hasAuthority(users) { return nil, ErrResetForbidden }
 		index, adminIndex, adminCount := -1, -1, 0
 		for i, u := range users {
 			if u.Role == "admin" {

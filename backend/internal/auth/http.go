@@ -16,6 +16,8 @@ const SessionCookie = "edusphere_session"
 const SessionTTL = 12 * time.Hour
 
 type HTTP struct {
+	AuthoritySetupKey string
+	authorityMu sync.Mutex
 	Auth          *Service
 	SecureCookies bool
 	mu            sync.Mutex
@@ -217,6 +219,11 @@ func (a *HTTP) ChangePassword(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]string{"message": "Password changed. Please log in again."})
 }
 func (a *HTTP) CreateAccount(w http.ResponseWriter, r *http.Request) {
+	a.Auth.loginMu.Lock()
+	defer a.Auth.loginMu.Unlock()
+	actor, authErr := a.currentUser(r)
+	if authErr != nil { writeError(w, 401, "Please log in"); return }
+	if actor.Role != "admin" || actor.MustChangePassword { writeError(w, 403, "You do not have permission"); return }
 	var p struct {
 		Name     string `json:"name"`
 		LoginID  string `json:"loginId"`
@@ -249,5 +256,7 @@ func (a *HTTP) ListAccounts(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 500, "Could not list accounts")
 		return
 	}
-	writeJSON(w, 200, map[string]any{"users": users})
+	visible := make([]PublicUser, 0, len(users))
+	for _, u := range users { if u.Role != AuthorityRole { visible = append(visible, u) } }
+	writeJSON(w, 200, map[string]any{"users": visible})
 }

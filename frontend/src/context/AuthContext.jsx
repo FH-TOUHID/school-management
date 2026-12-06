@@ -3,7 +3,7 @@ import { authApi } from '../services/authApi';
 
 import { AuthContext } from './useAuth';
 function normalizeUser(user) {
-  if (!user || !['admin', 'teacher', 'student'].includes(user.role)) throw new Error('Invalid account response');
+  if (!user || !['super_admin', 'admin', 'teacher', 'student'].includes(user.role)) throw new Error('Invalid account response');
   return { ...user, email: user.loginId, initials: (user.name || '').trim().split(/\s+/).slice(0, 2).map(word => word[0]?.toUpperCase()).join('') || 'U' };
 }
 

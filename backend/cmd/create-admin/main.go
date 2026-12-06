@@ -14,6 +14,11 @@ import (
 // Run once with ADMIN_INITIAL_PASSWORD supplied from a private environment variable.
 // The script refuses to create a second admin account.
 func main() {
+	fmt.Fprintln(os.Stderr, "Legacy admin command disabled. Use SMS Authority web setup or dashboard.")
+	os.Exit(1)
+}
+
+func legacyMain() {
 	dataDir := os.Getenv("DATA_DIR")
 	if dataDir == "" {
 		dataDir = "data"
