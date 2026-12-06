@@ -216,9 +216,10 @@ var conflict = errors.New("Records changed in another request. Reload before sav
 var yearConflict = errors.New("Cannot switch academic year with existing student records; promotion/history is not implemented yet")
 
 type HTTP struct {
-	Store *storage.Store
-	Auth  *auth.Service
-	Mutex *sync.Mutex
+	Store             *storage.Store
+	Auth              *auth.Service
+	Mutex             *sync.Mutex
+	SessionCookieName string
 }
 
 func (h HTTP) read() (Snapshot, error) {
@@ -261,8 +262,14 @@ func send(w http.ResponseWriter, status int, v any) {
 func fail(w http.ResponseWriter, status int, msg string) {
 	send(w, status, map[string]string{"error": msg})
 }
+func (h HTTP) cookieName() string {
+	if h.SessionCookieName != "" {
+		return h.SessionCookieName
+	}
+	return auth.SessionCookie
+}
 func (h HTTP) Get(w http.ResponseWriter, r *http.Request) {
-	c, e := r.Cookie(auth.SessionCookie)
+	c, e := r.Cookie(h.cookieName())
 	if e != nil {
 		fail(w, 401, "Please log in")
 		return

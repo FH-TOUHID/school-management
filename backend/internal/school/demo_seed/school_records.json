@@ -1,0 +1,581 @@
+{
+  "revision": 0,
+  "academics": {
+    "activeYear": "2026",
+    "years": [
+      "2026"
+    ],
+    "classes": [
+      {
+        "id": "DEMO-CLS-8",
+        "name": "8",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "DEMO-CLS-9",
+        "name": "9",
+        "sections": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "DEMO-CLS-10",
+        "name": "10",
+        "sections": [
+          "A",
+          "B"
+        ]
+      }
+    ],
+    "subjects": [
+      {
+        "id": "DEMO-SUB-1",
+        "name": "Bangla",
+        "code": "BAN",
+        "category": "Core"
+      },
+      {
+        "id": "DEMO-SUB-2",
+        "name": "English",
+        "code": "ENG",
+        "category": "Core"
+      },
+      {
+        "id": "DEMO-SUB-3",
+        "name": "Mathematics",
+        "code": "MAT",
+        "category": "Core"
+      }
+    ],
+    "classSubjects": {
+      "8": [
+        "DEMO-SUB-1",
+        "DEMO-SUB-2",
+        "DEMO-SUB-3"
+      ],
+      "9": [
+        "DEMO-SUB-1",
+        "DEMO-SUB-2",
+        "DEMO-SUB-3"
+      ],
+      "10": [
+        "DEMO-SUB-1",
+        "DEMO-SUB-2",
+        "DEMO-SUB-3"
+      ]
+    }
+  },
+  "students": [
+    {
+      "id": "DEMO-STU-001",
+      "name": "Aisha Rahman",
+      "gender": "Female",
+      "dateOfBirth": "2013-03-10",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "A",
+      "roll": "1",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-002",
+      "name": "Tanvir Hasan",
+      "gender": "Male",
+      "dateOfBirth": "2013-03-11",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "A",
+      "roll": "2",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-003",
+      "name": "Nabila Ahmed",
+      "gender": "Female",
+      "dateOfBirth": "2013-03-12",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "A",
+      "roll": "3",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-004",
+      "name": "Rafi Karim",
+      "gender": "Male",
+      "dateOfBirth": "2013-03-13",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "A",
+      "roll": "4",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-005",
+      "name": "Mahi Sultana",
+      "gender": "Female",
+      "dateOfBirth": "2013-03-10",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "B",
+      "roll": "1",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-006",
+      "name": "Imran Kabir",
+      "gender": "Male",
+      "dateOfBirth": "2013-03-11",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "B",
+      "roll": "2",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-007",
+      "name": "Sumaiya Islam",
+      "gender": "Female",
+      "dateOfBirth": "2013-03-12",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "B",
+      "roll": "3",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-008",
+      "name": "Sami Chowdhury",
+      "gender": "Male",
+      "dateOfBirth": "2013-03-13",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "8",
+      "section": "B",
+      "roll": "4",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-009",
+      "name": "Nusrat Akter",
+      "gender": "Female",
+      "dateOfBirth": "2012-03-10",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "A",
+      "roll": "1",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-010",
+      "name": "Arman Hossain",
+      "gender": "Male",
+      "dateOfBirth": "2012-03-11",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "A",
+      "roll": "2",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-011",
+      "name": "Farzana Noor",
+      "gender": "Female",
+      "dateOfBirth": "2012-03-12",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "A",
+      "roll": "3",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-012",
+      "name": "Fahim Rahman",
+      "gender": "Male",
+      "dateOfBirth": "2012-03-13",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "A",
+      "roll": "4",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-013",
+      "name": "Jannat Ali",
+      "gender": "Female",
+      "dateOfBirth": "2012-03-10",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "B",
+      "roll": "1",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-014",
+      "name": "Rayan Ahmed",
+      "gender": "Male",
+      "dateOfBirth": "2012-03-11",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "B",
+      "roll": "2",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-015",
+      "name": "Tasnim Khan",
+      "gender": "Female",
+      "dateOfBirth": "2012-03-12",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "B",
+      "roll": "3",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-016",
+      "name": "Mahin Hasan",
+      "gender": "Male",
+      "dateOfBirth": "2012-03-13",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "9",
+      "section": "B",
+      "roll": "4",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-017",
+      "name": "Anika Karim",
+      "gender": "Female",
+      "dateOfBirth": "2011-03-10",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "A",
+      "roll": "1",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-018",
+      "name": "Sakib Islam",
+      "gender": "Male",
+      "dateOfBirth": "2011-03-11",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "A",
+      "roll": "2",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-019",
+      "name": "Raisa Noor",
+      "gender": "Female",
+      "dateOfBirth": "2011-03-12",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "A",
+      "roll": "3",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-020",
+      "name": "Abrar Hossain",
+      "gender": "Male",
+      "dateOfBirth": "2011-03-13",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "A",
+      "roll": "4",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-021",
+      "name": "Mim Akter",
+      "gender": "Female",
+      "dateOfBirth": "2011-03-10",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "B",
+      "roll": "1",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-022",
+      "name": "Nafis Ali",
+      "gender": "Male",
+      "dateOfBirth": "2011-03-11",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "B",
+      "roll": "2",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-023",
+      "name": "Zara Khan",
+      "gender": "Female",
+      "dateOfBirth": "2011-03-12",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "B",
+      "roll": "3",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-STU-024",
+      "name": "Adnan Kabir",
+      "gender": "Male",
+      "dateOfBirth": "2011-03-13",
+      "admissionDate": "2026-01-05",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "className": "10",
+      "section": "B",
+      "roll": "4",
+      "academicYear": "2026"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "DEMO-TCH-01",
+      "name": "Farida Rahman",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "designation": "Assistant Teacher",
+      "qualification": "B.Ed",
+      "joiningDate": "2023-01-10",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "A",
+          "subjectId": "DEMO-SUB-1"
+        },
+        {
+          "className": "9",
+          "section": "A",
+          "subjectId": "DEMO-SUB-1"
+        },
+        {
+          "className": "10",
+          "section": "A",
+          "subjectId": "DEMO-SUB-1"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-TCH-02",
+      "name": "Kamal Hasan",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "designation": "Assistant Teacher",
+      "qualification": "B.Ed",
+      "joiningDate": "2023-01-10",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "A",
+          "subjectId": "DEMO-SUB-2"
+        },
+        {
+          "className": "9",
+          "section": "A",
+          "subjectId": "DEMO-SUB-2"
+        },
+        {
+          "className": "10",
+          "section": "A",
+          "subjectId": "DEMO-SUB-2"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-TCH-03",
+      "name": "Shirin Ahmed",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "designation": "Assistant Teacher",
+      "qualification": "B.Ed",
+      "joiningDate": "2023-01-10",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "A",
+          "subjectId": "DEMO-SUB-3"
+        },
+        {
+          "className": "9",
+          "section": "A",
+          "subjectId": "DEMO-SUB-3"
+        },
+        {
+          "className": "10",
+          "section": "A",
+          "subjectId": "DEMO-SUB-3"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-TCH-04",
+      "name": "Nasir Karim",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "designation": "Assistant Teacher",
+      "qualification": "B.Ed",
+      "joiningDate": "2023-01-10",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "B",
+          "subjectId": "DEMO-SUB-1"
+        },
+        {
+          "className": "9",
+          "section": "B",
+          "subjectId": "DEMO-SUB-1"
+        },
+        {
+          "className": "10",
+          "section": "B",
+          "subjectId": "DEMO-SUB-1"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-TCH-05",
+      "name": "Salma Islam",
+      "gender": "Female",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "designation": "Assistant Teacher",
+      "qualification": "B.Ed",
+      "joiningDate": "2023-01-10",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "B",
+          "subjectId": "DEMO-SUB-2"
+        },
+        {
+          "className": "9",
+          "section": "B",
+          "subjectId": "DEMO-SUB-2"
+        },
+        {
+          "className": "10",
+          "section": "B",
+          "subjectId": "DEMO-SUB-2"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-TCH-06",
+      "name": "Javed Khan",
+      "gender": "Male",
+      "email": "",
+      "phone": "",
+      "status": "Active",
+      "designation": "Assistant Teacher",
+      "qualification": "B.Ed",
+      "joiningDate": "2023-01-10",
+      "assignments": [
+        {
+          "className": "8",
+          "section": "B",
+          "subjectId": "DEMO-SUB-3"
+        },
+        {
+          "className": "9",
+          "section": "B",
+          "subjectId": "DEMO-SUB-3"
+        },
+        {
+          "className": "10",
+          "section": "B",
+          "subjectId": "DEMO-SUB-3"
+        }
+      ]
+    }
+  ],
+  "links": {}
+}

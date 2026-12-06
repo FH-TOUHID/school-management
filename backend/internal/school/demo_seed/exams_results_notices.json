@@ -1,0 +1,427 @@
+{
+  "revision": 0,
+  "exams": [
+    {
+      "id": "DEMO-EX-01",
+      "name": "Demo Annual Examination",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026",
+      "createdAt": "2026-11-25",
+      "published": true,
+      "roster": [
+        {
+          "id": "DEMO-STU-001",
+          "name": "Aisha Rahman",
+          "roll": "1"
+        },
+        {
+          "id": "DEMO-STU-002",
+          "name": "Tanvir Hasan",
+          "roll": "2"
+        },
+        {
+          "id": "DEMO-STU-003",
+          "name": "Nabila Ahmed",
+          "roll": "3"
+        },
+        {
+          "id": "DEMO-STU-004",
+          "name": "Rafi Karim",
+          "roll": "4"
+        }
+      ],
+      "subjects": [
+        {
+          "id": "DEMO-SUB-1",
+          "name": "Bangla",
+          "code": "BAN",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-2",
+          "name": "English",
+          "code": "ENG",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-3",
+          "name": "Mathematics",
+          "code": "MAT",
+          "category": "Core"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-EX-02",
+      "name": "Demo Annual Examination",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026",
+      "createdAt": "2026-11-25",
+      "published": false,
+      "roster": [
+        {
+          "id": "DEMO-STU-005",
+          "name": "Mahi Sultana",
+          "roll": "1"
+        },
+        {
+          "id": "DEMO-STU-006",
+          "name": "Imran Kabir",
+          "roll": "2"
+        },
+        {
+          "id": "DEMO-STU-007",
+          "name": "Sumaiya Islam",
+          "roll": "3"
+        },
+        {
+          "id": "DEMO-STU-008",
+          "name": "Sami Chowdhury",
+          "roll": "4"
+        }
+      ],
+      "subjects": [
+        {
+          "id": "DEMO-SUB-1",
+          "name": "Bangla",
+          "code": "BAN",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-2",
+          "name": "English",
+          "code": "ENG",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-3",
+          "name": "Mathematics",
+          "code": "MAT",
+          "category": "Core"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-EX-03",
+      "name": "Demo Annual Examination",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026",
+      "createdAt": "2026-11-25",
+      "published": true,
+      "roster": [
+        {
+          "id": "DEMO-STU-009",
+          "name": "Nusrat Akter",
+          "roll": "1"
+        },
+        {
+          "id": "DEMO-STU-010",
+          "name": "Arman Hossain",
+          "roll": "2"
+        },
+        {
+          "id": "DEMO-STU-011",
+          "name": "Farzana Noor",
+          "roll": "3"
+        },
+        {
+          "id": "DEMO-STU-012",
+          "name": "Fahim Rahman",
+          "roll": "4"
+        }
+      ],
+      "subjects": [
+        {
+          "id": "DEMO-SUB-1",
+          "name": "Bangla",
+          "code": "BAN",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-2",
+          "name": "English",
+          "code": "ENG",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-3",
+          "name": "Mathematics",
+          "code": "MAT",
+          "category": "Core"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-EX-04",
+      "name": "Demo Annual Examination",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026",
+      "createdAt": "2026-11-25",
+      "published": false,
+      "roster": [
+        {
+          "id": "DEMO-STU-013",
+          "name": "Jannat Ali",
+          "roll": "1"
+        },
+        {
+          "id": "DEMO-STU-014",
+          "name": "Rayan Ahmed",
+          "roll": "2"
+        },
+        {
+          "id": "DEMO-STU-015",
+          "name": "Tasnim Khan",
+          "roll": "3"
+        },
+        {
+          "id": "DEMO-STU-016",
+          "name": "Mahin Hasan",
+          "roll": "4"
+        }
+      ],
+      "subjects": [
+        {
+          "id": "DEMO-SUB-1",
+          "name": "Bangla",
+          "code": "BAN",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-2",
+          "name": "English",
+          "code": "ENG",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-3",
+          "name": "Mathematics",
+          "code": "MAT",
+          "category": "Core"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-EX-05",
+      "name": "Demo Annual Examination",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026",
+      "createdAt": "2026-11-25",
+      "published": true,
+      "roster": [
+        {
+          "id": "DEMO-STU-017",
+          "name": "Anika Karim",
+          "roll": "1"
+        },
+        {
+          "id": "DEMO-STU-018",
+          "name": "Sakib Islam",
+          "roll": "2"
+        },
+        {
+          "id": "DEMO-STU-019",
+          "name": "Raisa Noor",
+          "roll": "3"
+        },
+        {
+          "id": "DEMO-STU-020",
+          "name": "Abrar Hossain",
+          "roll": "4"
+        }
+      ],
+      "subjects": [
+        {
+          "id": "DEMO-SUB-1",
+          "name": "Bangla",
+          "code": "BAN",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-2",
+          "name": "English",
+          "code": "ENG",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-3",
+          "name": "Mathematics",
+          "code": "MAT",
+          "category": "Core"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-EX-06",
+      "name": "Demo Annual Examination",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026",
+      "createdAt": "2026-11-25",
+      "published": false,
+      "roster": [
+        {
+          "id": "DEMO-STU-021",
+          "name": "Mim Akter",
+          "roll": "1"
+        },
+        {
+          "id": "DEMO-STU-022",
+          "name": "Nafis Ali",
+          "roll": "2"
+        },
+        {
+          "id": "DEMO-STU-023",
+          "name": "Zara Khan",
+          "roll": "3"
+        },
+        {
+          "id": "DEMO-STU-024",
+          "name": "Adnan Kabir",
+          "roll": "4"
+        }
+      ],
+      "subjects": [
+        {
+          "id": "DEMO-SUB-1",
+          "name": "Bangla",
+          "code": "BAN",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-2",
+          "name": "English",
+          "code": "ENG",
+          "category": "Core"
+        },
+        {
+          "id": "DEMO-SUB-3",
+          "name": "Mathematics",
+          "code": "MAT",
+          "category": "Core"
+        }
+      ]
+    }
+  ],
+  "marks": {
+    "DEMO-EX-01|DEMO-STU-001|DEMO-SUB-1": "54",
+    "DEMO-EX-01|DEMO-STU-001|DEMO-SUB-2": "67",
+    "DEMO-EX-01|DEMO-STU-001|DEMO-SUB-3": "80",
+    "DEMO-EX-01|DEMO-STU-002|DEMO-SUB-1": "65",
+    "DEMO-EX-01|DEMO-STU-002|DEMO-SUB-2": "78",
+    "DEMO-EX-01|DEMO-STU-002|DEMO-SUB-3": "91",
+    "DEMO-EX-01|DEMO-STU-003|DEMO-SUB-1": "76",
+    "DEMO-EX-01|DEMO-STU-003|DEMO-SUB-2": "89",
+    "DEMO-EX-01|DEMO-STU-003|DEMO-SUB-3": "57",
+    "DEMO-EX-01|DEMO-STU-004|DEMO-SUB-1": "87",
+    "DEMO-EX-01|DEMO-STU-004|DEMO-SUB-2": "55",
+    "DEMO-EX-01|DEMO-STU-004|DEMO-SUB-3": "68",
+    "DEMO-EX-02|DEMO-STU-005|DEMO-SUB-1": "61",
+    "DEMO-EX-02|DEMO-STU-005|DEMO-SUB-2": "74",
+    "DEMO-EX-02|DEMO-STU-005|DEMO-SUB-3": "87",
+    "DEMO-EX-02|DEMO-STU-006|DEMO-SUB-1": "72",
+    "DEMO-EX-02|DEMO-STU-006|DEMO-SUB-2": "85",
+    "DEMO-EX-02|DEMO-STU-006|DEMO-SUB-3": "98",
+    "DEMO-EX-02|DEMO-STU-007|DEMO-SUB-1": "83",
+    "DEMO-EX-02|DEMO-STU-007|DEMO-SUB-2": "96",
+    "DEMO-EX-02|DEMO-STU-007|DEMO-SUB-3": "64",
+    "DEMO-EX-02|DEMO-STU-008|DEMO-SUB-1": "94",
+    "DEMO-EX-02|DEMO-STU-008|DEMO-SUB-2": "62",
+    "DEMO-EX-02|DEMO-STU-008|DEMO-SUB-3": "75",
+    "DEMO-EX-03|DEMO-STU-009|DEMO-SUB-1": "63",
+    "DEMO-EX-03|DEMO-STU-009|DEMO-SUB-2": "76",
+    "DEMO-EX-03|DEMO-STU-009|DEMO-SUB-3": "89",
+    "DEMO-EX-03|DEMO-STU-010|DEMO-SUB-1": "74",
+    "DEMO-EX-03|DEMO-STU-010|DEMO-SUB-2": "87",
+    "DEMO-EX-03|DEMO-STU-010|DEMO-SUB-3": "55",
+    "DEMO-EX-03|DEMO-STU-011|DEMO-SUB-1": "85",
+    "DEMO-EX-03|DEMO-STU-011|DEMO-SUB-2": "98",
+    "DEMO-EX-03|DEMO-STU-011|DEMO-SUB-3": "66",
+    "DEMO-EX-03|DEMO-STU-012|DEMO-SUB-1": "96",
+    "DEMO-EX-03|DEMO-STU-012|DEMO-SUB-2": "64",
+    "DEMO-EX-03|DEMO-STU-012|DEMO-SUB-3": "77",
+    "DEMO-EX-04|DEMO-STU-013|DEMO-SUB-1": "70",
+    "DEMO-EX-04|DEMO-STU-013|DEMO-SUB-2": "83",
+    "DEMO-EX-04|DEMO-STU-013|DEMO-SUB-3": "96",
+    "DEMO-EX-04|DEMO-STU-014|DEMO-SUB-1": "81",
+    "DEMO-EX-04|DEMO-STU-014|DEMO-SUB-2": "94",
+    "DEMO-EX-04|DEMO-STU-014|DEMO-SUB-3": "62",
+    "DEMO-EX-04|DEMO-STU-015|DEMO-SUB-1": "92",
+    "DEMO-EX-04|DEMO-STU-015|DEMO-SUB-2": "60",
+    "DEMO-EX-04|DEMO-STU-015|DEMO-SUB-3": "73",
+    "DEMO-EX-04|DEMO-STU-016|DEMO-SUB-1": "58",
+    "DEMO-EX-04|DEMO-STU-016|DEMO-SUB-2": "71",
+    "DEMO-EX-04|DEMO-STU-016|DEMO-SUB-3": "84",
+    "DEMO-EX-05|DEMO-STU-017|DEMO-SUB-1": "72",
+    "DEMO-EX-05|DEMO-STU-017|DEMO-SUB-2": "85",
+    "DEMO-EX-05|DEMO-STU-017|DEMO-SUB-3": "98",
+    "DEMO-EX-05|DEMO-STU-018|DEMO-SUB-1": "83",
+    "DEMO-EX-05|DEMO-STU-018|DEMO-SUB-2": "96",
+    "DEMO-EX-05|DEMO-STU-018|DEMO-SUB-3": "64",
+    "DEMO-EX-05|DEMO-STU-019|DEMO-SUB-1": "94",
+    "DEMO-EX-05|DEMO-STU-019|DEMO-SUB-2": "62",
+    "DEMO-EX-05|DEMO-STU-019|DEMO-SUB-3": "75",
+    "DEMO-EX-05|DEMO-STU-020|DEMO-SUB-1": "60",
+    "DEMO-EX-05|DEMO-STU-020|DEMO-SUB-2": "73",
+    "DEMO-EX-05|DEMO-STU-020|DEMO-SUB-3": "86",
+    "DEMO-EX-06|DEMO-STU-021|DEMO-SUB-1": "79",
+    "DEMO-EX-06|DEMO-STU-021|DEMO-SUB-2": "92",
+    "DEMO-EX-06|DEMO-STU-021|DEMO-SUB-3": "60",
+    "DEMO-EX-06|DEMO-STU-022|DEMO-SUB-1": "90",
+    "DEMO-EX-06|DEMO-STU-022|DEMO-SUB-2": "58",
+    "DEMO-EX-06|DEMO-STU-022|DEMO-SUB-3": "71",
+    "DEMO-EX-06|DEMO-STU-023|DEMO-SUB-1": "56",
+    "DEMO-EX-06|DEMO-STU-023|DEMO-SUB-2": "69",
+    "DEMO-EX-06|DEMO-STU-023|DEMO-SUB-3": "82",
+    "DEMO-EX-06|DEMO-STU-024|DEMO-SUB-1": "67",
+    "DEMO-EX-06|DEMO-STU-024|DEMO-SUB-2": "80",
+    "DEMO-EX-06|DEMO-STU-024|DEMO-SUB-3": "93"
+  },
+  "notices": [
+    {
+      "id": "DEMO-NOT-1",
+      "title": "Welcome to the demo school",
+      "category": "General",
+      "audience": "All",
+      "body": "These fictional records are for the university project demonstration only.",
+      "published": true,
+      "pinned": true,
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "DEMO-NOT-2",
+      "title": "Annual examination results",
+      "category": "Examination",
+      "audience": "Students",
+      "body": "Published demo results are available in the student portal after linking your account.",
+      "published": true,
+      "pinned": false,
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "DEMO-NOT-3",
+      "title": "Staff coordination meeting",
+      "category": "Staff",
+      "audience": "Teachers",
+      "body": "Please review your assigned timetable and attendance records before the meeting.",
+      "published": true,
+      "pinned": false,
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "DEMO-NOT-4",
+      "title": "Science exhibition planning",
+      "category": "Event",
+      "audience": "All",
+      "body": "Draft notice for an upcoming demonstration event.",
+      "published": false,
+      "pinned": false,
+      "createdAt": "2026-12-01"
+    }
+  ]
+}

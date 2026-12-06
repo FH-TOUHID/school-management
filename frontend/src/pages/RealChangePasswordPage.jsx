@@ -1,3 +1,4 @@
+import DemoModeSwitch from '../components/shared/DemoModeSwitch';
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useRealAuth } from '../context/useRealAuth';
@@ -21,7 +22,8 @@ export default function RealChangePasswordPage() {
     } catch (err) {setError(err.message);} finally {setBusy(false);}
   }
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F4F4F5] flex items-center justify-center p-4">
+    <main id="main-content" tabIndex={-1} className="relative min-h-screen bg-[#F4F4F5] flex items-center justify-center p-4 has-[[role=switch]]:pt-16">
+      <div className="absolute right-4 top-4 sm:right-8"><DemoModeSwitch/></div>
       <form onSubmit={onSubmit} className="w-full max-w-md bg-white border border-[#E4E4E7] rounded-3xl p-6 sm:p-9 shadow-sm space-y-5">
         <span className="inline-block bg-[#A3E635] text-[#18181B] text-sm font-semibold px-3 py-2 rounded-lg">SMS</span>
         <h1 className="text-2xl font-bold">Change your password</h1>

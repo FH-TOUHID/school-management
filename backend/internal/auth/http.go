@@ -17,11 +17,12 @@ const SessionTTL = 12 * time.Hour
 
 type HTTP struct {
 	AuthoritySetupKey string
-	authorityMu sync.Mutex
-	Auth          *Service
-	SecureCookies bool
-	mu            sync.Mutex
-	failures      map[string]failure
+	SessionCookieName string
+	authorityMu       sync.Mutex
+	Auth              *Service
+	SecureCookies     bool
+	mu                sync.Mutex
+	failures          map[string]failure
 }
 type failure struct {
 	Attempts int
@@ -61,12 +62,18 @@ func readJSON(w http.ResponseWriter, r *http.Request, v any) bool {
 	}
 	return true
 }
+func (a *HTTP) cookieName() string {
+	if a.SessionCookieName != "" {
+		return a.SessionCookieName
+	}
+	return SessionCookie
+}
 func (a *HTTP) setCookie(w http.ResponseWriter, token string, ttl time.Duration) {
-	http.SetCookie(w, &http.Cookie{Name: SessionCookie, Value: token, Path: "/", HttpOnly: true,
+	http.SetCookie(w, &http.Cookie{Name: a.cookieName(), Value: token, Path: "/", HttpOnly: true,
 		SameSite: http.SameSiteLaxMode, Secure: a.SecureCookies, MaxAge: int(ttl.Seconds())})
 }
 func (a *HTTP) clearCookie(w http.ResponseWriter) {
-	http.SetCookie(w, &http.Cookie{Name: SessionCookie, Value: "", Path: "/", HttpOnly: true,
+	http.SetCookie(w, &http.Cookie{Name: a.cookieName(), Value: "", Path: "/", HttpOnly: true,
 		SameSite: http.SameSiteLaxMode, Secure: a.SecureCookies, MaxAge: -1})
 }
 func remoteIP(r *http.Request) string {
@@ -133,7 +140,7 @@ func (a *HTTP) Login(w http.ResponseWriter, r *http.Request) {
 
 // currentUser authenticates the session cookie; it never accepts a user ID from the client.
 func (a *HTTP) currentUser(r *http.Request) (User, error) {
-	cookie, err := r.Cookie(SessionCookie)
+	cookie, err := r.Cookie(a.cookieName())
 	if err != nil {
 		return User{}, ErrInvalidCredentials
 	}
@@ -170,7 +177,7 @@ func (a *HTTP) Me(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"user": user.Public()})
 }
 func (a *HTTP) Logout(w http.ResponseWriter, r *http.Request) {
-	if cookie, err := r.Cookie(SessionCookie); err == nil {
+	if cookie, err := r.Cookie(a.cookieName()); err == nil {
 		if err := a.Auth.RevokeSession(cookie.Value); err != nil {
 			log.Printf("logout storage: %v", err)
 			writeError(w, 500, "Logout failed")
@@ -222,8 +229,14 @@ func (a *HTTP) CreateAccount(w http.ResponseWriter, r *http.Request) {
 	a.Auth.loginMu.Lock()
 	defer a.Auth.loginMu.Unlock()
 	actor, authErr := a.currentUser(r)
-	if authErr != nil { writeError(w, 401, "Please log in"); return }
-	if actor.Role != "admin" || actor.MustChangePassword { writeError(w, 403, "You do not have permission"); return }
+	if authErr != nil {
+		writeError(w, 401, "Please log in")
+		return
+	}
+	if actor.Role != "admin" || actor.MustChangePassword {
+		writeError(w, 403, "You do not have permission")
+		return
+	}
 	var p struct {
 		Name     string `json:"name"`
 		LoginID  string `json:"loginId"`
@@ -257,6 +270,10 @@ func (a *HTTP) ListAccounts(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	visible := make([]PublicUser, 0, len(users))
-	for _, u := range users { if u.Role != AuthorityRole { visible = append(visible, u) } }
+	for _, u := range users {
+		if u.Role != AuthorityRole {
+			visible = append(visible, u)
+		}
+	}
 	writeJSON(w, 200, map[string]any{"users": visible})
 }

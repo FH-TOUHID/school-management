@@ -1,3 +1,4 @@
+import DemoModeSwitch from '../components/shared/DemoModeSwitch';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, CalendarCheck2, Check,
@@ -90,7 +91,7 @@ export default function LoginPage() {
       </section>
 
       <main id="main-content" tabIndex={-1} className="relative flex min-h-screen items-center justify-center px-5 py-8 sm:px-10 lg:px-12 xl:px-20">
-        <div className="absolute left-5 top-5 lg:hidden"><Brand dark/></div>
+        <div className="absolute inset-x-5 top-5 z-20 flex items-center justify-between gap-2 sm:inset-x-10 lg:left-auto lg:right-8 lg:top-8"><div className="lg:hidden max-[400px]:[&_span_span]:hidden"><Brand dark/></div><DemoModeSwitch/></div>
         <div className="w-full max-w-[445px] pt-16 lg:pt-0">
           <div className="mb-8 flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-[11px] font-semibold text-zinc-600"><span className="size-2 rounded-full bg-[#84CC16]"/> School-managed access</span>

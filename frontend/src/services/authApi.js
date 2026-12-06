@@ -1,3 +1,5 @@
+import { demoMode, workspaceApiPath } from '../utils/demoMode.mjs';
+
 // Checkpoint 2: all requests include the HttpOnly session cookie automatically.
 // Do not store authentication tokens or passwords in localStorage/sessionStorage.
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080").replace(/\/$/, "");
@@ -10,7 +12,7 @@ export async function apiRequest(path, options = {}) {
 
   let response;
   try {
-    response = await fetch(`${BASE_URL}${path}`, {
+    response = await fetch(`${BASE_URL}${workspaceApiPath(path, demoMode)}`, {
       ...options,
       method,
       credentials: "include",

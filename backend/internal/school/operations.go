@@ -164,7 +164,7 @@ func scopeOperations(o Operations, s Snapshot, u auth.User) Operations {
 	return out
 }
 func (h HTTP) operationUser(w http.ResponseWriter, r *http.Request) (auth.User, bool) {
-	c, e := r.Cookie(auth.SessionCookie)
+	c, e := r.Cookie(h.cookieName())
 	if e != nil {
 		fail(w, 401, "Please log in")
 		return auth.User{}, false
@@ -306,7 +306,9 @@ func (h HTTP) SaveAttendance(w http.ResponseWriter, r *http.Request) {
 	h.commitOperations(w, s, o, u)
 }
 func validRoutine(s Snapshot, r RoutineEntry) error {
-	if _, _, err := routineMinutes(r); err != nil { return err }
+	if _, _, err := routineMinutes(r); err != nil {
+		return err
+	}
 	if !sectionExists(s, r.ClassName, r.Section) || r.Weekday < 0 || r.Weekday > 4 || len([]rune(r.Room)) > 20 || r.AcademicYear != s.Academics.ActiveYear || !has(s.Academics.ClassSubjects[r.ClassName], r.SubjectID) {
 		return errors.New("Invalid section, subject, period, room or academic year")
 	}

@@ -1,0 +1,2137 @@
+{
+  "revision": 0,
+  "attendance": [
+    {
+      "studentId": "DEMO-STU-001",
+      "date": "2026-11-29",
+      "status": "absent",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-001",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-001",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-001",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-001",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-002",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-002",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-002",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-002",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-002",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-003",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-003",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-003",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-003",
+      "date": "2026-12-02",
+      "status": "leave",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-003",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-004",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-004",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-004",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-004",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-004",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-005",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-005",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-005",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-005",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-005",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-006",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-006",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-006",
+      "date": "2026-12-01",
+      "status": "leave",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-006",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-006",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-007",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-007",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-007",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-007",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-007",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-008",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-008",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-008",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-008",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-008",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "8",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-009",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-009",
+      "date": "2026-11-30",
+      "status": "leave",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-009",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-009",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-009",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-010",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-010",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-010",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-010",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-010",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-011",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-011",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-011",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-011",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-011",
+      "date": "2026-12-03",
+      "status": "late",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-012",
+      "date": "2026-11-29",
+      "status": "leave",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-012",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-012",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-012",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-012",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "9",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-013",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-013",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-013",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-013",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-013",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-014",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-014",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-014",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-014",
+      "date": "2026-12-02",
+      "status": "late",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-014",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-015",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-015",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-015",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-015",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-015",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-016",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-016",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-016",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-016",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-016",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "9",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-017",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-017",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-017",
+      "date": "2026-12-01",
+      "status": "late",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-017",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-017",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-018",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-018",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-018",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-018",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-018",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-019",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-019",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-019",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-019",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-019",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-020",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-020",
+      "date": "2026-11-30",
+      "status": "late",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-020",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-020",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-020",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "10",
+      "section": "A",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-021",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-021",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-021",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-021",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-021",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-022",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-022",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-022",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-022",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-022",
+      "date": "2026-12-03",
+      "status": "absent",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-023",
+      "date": "2026-11-29",
+      "status": "late",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-023",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-023",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-023",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-023",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-024",
+      "date": "2026-11-29",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-024",
+      "date": "2026-11-30",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-024",
+      "date": "2026-12-01",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-024",
+      "date": "2026-12-02",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    },
+    {
+      "studentId": "DEMO-STU-024",
+      "date": "2026-12-03",
+      "status": "present",
+      "className": "10",
+      "section": "B",
+      "academicYear": "2026"
+    }
+  ],
+  "routine": [
+    {
+      "id": "DEMO-RT-001",
+      "className": "8",
+      "section": "A",
+      "weekday": 0,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-002",
+      "className": "8",
+      "section": "A",
+      "weekday": 0,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-003",
+      "className": "8",
+      "section": "A",
+      "weekday": 0,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-004",
+      "className": "8",
+      "section": "A",
+      "weekday": 1,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-005",
+      "className": "8",
+      "section": "A",
+      "weekday": 1,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-006",
+      "className": "8",
+      "section": "A",
+      "weekday": 1,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-007",
+      "className": "8",
+      "section": "A",
+      "weekday": 2,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-008",
+      "className": "8",
+      "section": "A",
+      "weekday": 2,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-009",
+      "className": "8",
+      "section": "A",
+      "weekday": 2,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-010",
+      "className": "8",
+      "section": "A",
+      "weekday": 3,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-011",
+      "className": "8",
+      "section": "A",
+      "weekday": 3,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-012",
+      "className": "8",
+      "section": "A",
+      "weekday": 3,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-013",
+      "className": "8",
+      "section": "A",
+      "weekday": 4,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-014",
+      "className": "8",
+      "section": "A",
+      "weekday": 4,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-015",
+      "className": "8",
+      "section": "A",
+      "weekday": 4,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "8A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-016",
+      "className": "8",
+      "section": "B",
+      "weekday": 0,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-017",
+      "className": "8",
+      "section": "B",
+      "weekday": 0,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-018",
+      "className": "8",
+      "section": "B",
+      "weekday": 0,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-019",
+      "className": "8",
+      "section": "B",
+      "weekday": 1,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-020",
+      "className": "8",
+      "section": "B",
+      "weekday": 1,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-021",
+      "className": "8",
+      "section": "B",
+      "weekday": 1,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-022",
+      "className": "8",
+      "section": "B",
+      "weekday": 2,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-023",
+      "className": "8",
+      "section": "B",
+      "weekday": 2,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-024",
+      "className": "8",
+      "section": "B",
+      "weekday": 2,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-025",
+      "className": "8",
+      "section": "B",
+      "weekday": 3,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-026",
+      "className": "8",
+      "section": "B",
+      "weekday": 3,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-027",
+      "className": "8",
+      "section": "B",
+      "weekday": 3,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-028",
+      "className": "8",
+      "section": "B",
+      "weekday": 4,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-029",
+      "className": "8",
+      "section": "B",
+      "weekday": 4,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-030",
+      "className": "8",
+      "section": "B",
+      "weekday": 4,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "8B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-031",
+      "className": "9",
+      "section": "A",
+      "weekday": 0,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-032",
+      "className": "9",
+      "section": "A",
+      "weekday": 0,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-033",
+      "className": "9",
+      "section": "A",
+      "weekday": 0,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-034",
+      "className": "9",
+      "section": "A",
+      "weekday": 1,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-035",
+      "className": "9",
+      "section": "A",
+      "weekday": 1,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-036",
+      "className": "9",
+      "section": "A",
+      "weekday": 1,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-037",
+      "className": "9",
+      "section": "A",
+      "weekday": 2,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-038",
+      "className": "9",
+      "section": "A",
+      "weekday": 2,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-039",
+      "className": "9",
+      "section": "A",
+      "weekday": 2,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-040",
+      "className": "9",
+      "section": "A",
+      "weekday": 3,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-041",
+      "className": "9",
+      "section": "A",
+      "weekday": 3,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-042",
+      "className": "9",
+      "section": "A",
+      "weekday": 3,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-043",
+      "className": "9",
+      "section": "A",
+      "weekday": 4,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-044",
+      "className": "9",
+      "section": "A",
+      "weekday": 4,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-045",
+      "className": "9",
+      "section": "A",
+      "weekday": 4,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "9A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-046",
+      "className": "9",
+      "section": "B",
+      "weekday": 0,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-047",
+      "className": "9",
+      "section": "B",
+      "weekday": 0,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-048",
+      "className": "9",
+      "section": "B",
+      "weekday": 0,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-049",
+      "className": "9",
+      "section": "B",
+      "weekday": 1,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-050",
+      "className": "9",
+      "section": "B",
+      "weekday": 1,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-051",
+      "className": "9",
+      "section": "B",
+      "weekday": 1,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-052",
+      "className": "9",
+      "section": "B",
+      "weekday": 2,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-053",
+      "className": "9",
+      "section": "B",
+      "weekday": 2,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-054",
+      "className": "9",
+      "section": "B",
+      "weekday": 2,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-055",
+      "className": "9",
+      "section": "B",
+      "weekday": 3,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-056",
+      "className": "9",
+      "section": "B",
+      "weekday": 3,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-057",
+      "className": "9",
+      "section": "B",
+      "weekday": 3,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-058",
+      "className": "9",
+      "section": "B",
+      "weekday": 4,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-059",
+      "className": "9",
+      "section": "B",
+      "weekday": 4,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-060",
+      "className": "9",
+      "section": "B",
+      "weekday": 4,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "9B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-061",
+      "className": "10",
+      "section": "A",
+      "weekday": 0,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-062",
+      "className": "10",
+      "section": "A",
+      "weekday": 0,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-063",
+      "className": "10",
+      "section": "A",
+      "weekday": 0,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-064",
+      "className": "10",
+      "section": "A",
+      "weekday": 1,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-065",
+      "className": "10",
+      "section": "A",
+      "weekday": 1,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-066",
+      "className": "10",
+      "section": "A",
+      "weekday": 1,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-067",
+      "className": "10",
+      "section": "A",
+      "weekday": 2,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-068",
+      "className": "10",
+      "section": "A",
+      "weekday": 2,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-069",
+      "className": "10",
+      "section": "A",
+      "weekday": 2,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-070",
+      "className": "10",
+      "section": "A",
+      "weekday": 3,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-071",
+      "className": "10",
+      "section": "A",
+      "weekday": 3,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-072",
+      "className": "10",
+      "section": "A",
+      "weekday": 3,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-073",
+      "className": "10",
+      "section": "A",
+      "weekday": 4,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-01",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-074",
+      "className": "10",
+      "section": "A",
+      "weekday": 4,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-02",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-075",
+      "className": "10",
+      "section": "A",
+      "weekday": 4,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-03",
+      "room": "10A",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-076",
+      "className": "10",
+      "section": "B",
+      "weekday": 0,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-077",
+      "className": "10",
+      "section": "B",
+      "weekday": 0,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-078",
+      "className": "10",
+      "section": "B",
+      "weekday": 0,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-079",
+      "className": "10",
+      "section": "B",
+      "weekday": 1,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-080",
+      "className": "10",
+      "section": "B",
+      "weekday": 1,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-081",
+      "className": "10",
+      "section": "B",
+      "weekday": 1,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-082",
+      "className": "10",
+      "section": "B",
+      "weekday": 2,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-083",
+      "className": "10",
+      "section": "B",
+      "weekday": 2,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-084",
+      "className": "10",
+      "section": "B",
+      "weekday": 2,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-085",
+      "className": "10",
+      "section": "B",
+      "weekday": 3,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-086",
+      "className": "10",
+      "section": "B",
+      "weekday": 3,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-087",
+      "className": "10",
+      "section": "B",
+      "weekday": 3,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-088",
+      "className": "10",
+      "section": "B",
+      "weekday": 4,
+      "period": 1,
+      "startTime": "09:00",
+      "endTime": "09:45",
+      "subjectId": "DEMO-SUB-1",
+      "teacherId": "DEMO-TCH-04",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-089",
+      "className": "10",
+      "section": "B",
+      "weekday": 4,
+      "period": 2,
+      "startTime": "09:45",
+      "endTime": "10:30",
+      "subjectId": "DEMO-SUB-2",
+      "teacherId": "DEMO-TCH-05",
+      "room": "10B",
+      "academicYear": "2026"
+    },
+    {
+      "id": "DEMO-RT-090",
+      "className": "10",
+      "section": "B",
+      "weekday": 4,
+      "period": 3,
+      "startTime": "10:45",
+      "endTime": "11:30",
+      "subjectId": "DEMO-SUB-3",
+      "teacherId": "DEMO-TCH-06",
+      "room": "10B",
+      "academicYear": "2026"
+    }
+  ]
+}

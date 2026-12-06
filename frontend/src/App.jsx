@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { getHomeRoute } from './auth/routes';
 import RequireRole from './components/RequireRole';
+import { demoMode } from './utils/demoMode.mjs';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/useAuth';
 import DashboardLayout from './layouts/DashboardLayout';
@@ -86,7 +87,7 @@ function AppRoutes() {
 }
 
 export default function App() {
-  return <BrowserRouter><a
+  return <BrowserRouter basename={demoMode ? "/demo" : "/"}><a
     href="#main-content"
     className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-[#A3E635] focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-[#18181B] focus:shadow-xl"
   >
